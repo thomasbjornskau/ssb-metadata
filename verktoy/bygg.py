@@ -1,0 +1,231 @@
+"""Bygger markdown-sidene i docs/ fra verktoy/innhold.py.
+
+Kjør fra repoets rot:  python verktoy/bygg.py
+Nøklene i skjemaene (data-k) er stabile. Endres de, finner ikke nettleseren igjen
+innspill som allerede er lagret.
+"""
+import html
+import re
+from pathlib import Path
+
+from innhold import KAPITLER
+
+ROT = Path(__file__).resolve().parent.parent
+DOCS = ROT / "docs"
+FIG = DOCS / "figurer"
+
+
+def svgtekst(kode):
+    s = (FIG / f"{kode}.svg").read_text(encoding="utf-8")
+    t = re.search(r'font-size="46"[^>]*>([^<]*)<', s).group(1)
+    u = re.search(r'font-size="24"[^>]*>([^<]*)<', s).group(1)
+    return html.unescape(t), html.unescape(u)
+
+
+def figur(kode):
+    t, u = svgtekst(kode)
+    alt = f"{t}. {u}".replace("[", "(").replace("]", ")")
+    return (f'<figure class="figur" id="figur-{kode.lower()}" markdown="span">\n'
+            f'  [![{alt}](figurer/{kode}.svg){{ loading=lazy }}](figurer/{kode}.svg)\n'
+            f'  <figcaption>Figur {kode}. {html.escape(t)} · '
+            f'<a href="figurer/{kode}.svg" download>Last ned SVG</a></figcaption>\n'
+            f'</figure>')
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def skjema(k):
+    kid = f"k{k['nr']}"
+    navn = "Inngang" if k["nr"] == "0" else f"Kapittel {k['nr']}"
+    tittel = f"{navn} · {k['tittel']}"
+    linjer = [f'<section class="innspill" data-kap="{kid}" data-tittel="{e(tittel)}" markdown="0">',
+              '<p class="innspill-ingress">Materialet er et utkast. Hjelp oss å kvalitetssikre det: '
+              'vurder punktene under, og skriv det du mener er feil, uklart eller mangler. '
+              'Svarene lagres bare i denne nettleseren til du sender dem.</p>',
+              '<h3>Stemmer det teksten sier?</h3>']
+    for i, sp in enumerate(k["ks"], 1):
+        key = f"{kid}.ks{i}"
+        linjer.append(f'<fieldset class="ks-punkt" data-sporsmal="{e(sp)}">')
+        linjer.append(f'<legend>{e(sp)}</legend>')
+        linjer.append('<div class="valg">')
+        for v, lbl in (("stemmer", "Teksten stemmer"), ("stemmer-ikke", "Må rettes"), ("vet-ikke", "Vet ikke")):
+            linjer.append(f'<label><input type="radio" name="{key}.vurdering" value="{v}" data-k="{key}.vurdering"> {lbl}</label>')
+        linjer.append('</div>')
+        linjer.append(f'<textarea data-k="{key}.kommentar" rows="2" placeholder="Hva er riktig? Hvor står det? (valgfritt)"></textarea>')
+        linjer.append('</fieldset>')
+    figval = "".join(f'<option value="{f}">{f} {e(svgtekst(f)[0])}</option>' for f in k["figurer"])
+    linjer += [
+        '<h3>Andre innspill</h3>',
+        f'<label class="felt">Hva gjelder det?<select data-k="{kid}.gjelder"><option value="">Velg</option>'
+        f'<option value="tekst">Teksten</option>{figval}<option value="annet">Annet</option></select></label>',
+        f'<label class="felt">Hva er feil, uklart eller mangler?<textarea data-k="{kid}.feil" rows="4"></textarea></label>',
+        f'<label class="felt">Forslag til endring<textarea data-k="{kid}.forslag" rows="3"></textarea></label>',
+        f'<label class="felt">Navn og seksjon (valgfritt)<input type="text" data-k="{kid}.navn"></label>',
+        '<div class="knapper">',
+        '<button type="button" data-handling="issue" class="primaer">Send som sak på GitHub</button>',
+        '<button type="button" data-handling="epost">Send på e-post</button>',
+        '<button type="button" data-handling="kopier">Kopier</button>',
+        '<button type="button" data-handling="last-ned">Last ned (.md)</button>',
+        '<button type="button" data-handling="tom" class="fare">Tøm</button>',
+        '</div>',
+        '<p class="status" aria-live="polite"></p>',
+        '</section>']
+    return "\n".join(linjer)
+
+
+def side(k):
+    navn = "Inngang" if k["nr"] == "0" else f"Kapittel {k['nr']}"
+    ut = [f"# {k['tittel']}", "",
+          f'<p class="kapittel-meta">{navn} · {k["lag"]} · <em>{e(k["sporsmal"])}</em></p>', ""]
+    tekst = k["tekst"].strip()
+    tekst = re.sub(r"\{\{FIG:([A-Za-z0-9]+)\}\}", lambda m: figur(m.group(1)), tekst)
+    ut.append(tekst)
+    ut.append("")
+    if k["sammenheng"]:
+        innrykk = "\n".join(("    " + l) if l.strip() else "" for l in k["sammenheng"].strip().splitlines())
+        ut += ['??? abstract "I sammenheng – for deg som kan mye fra før"', "", innrykk, ""]
+    ut += ["## Gi innspill {#innspill}", "", skjema(k), ""]
+    (DOCS / k["fil"]).write_text("\n".join(ut), encoding="utf-8")
+
+
+def forside():
+    rader = "\n".join(
+        f"| [{'Inngang' if k['nr']=='0' else k['nr']}. {k['tittel']}]({k['fil']}) | {k['lag']} | {k['sporsmal']} | "
+        + ", ".join(f"[{f}](figurer.md#{f.lower()})" for f in k["figurer"]) + " |"
+        for k in KAPITLER)
+    tekst = f"""# Metadata i SSB
+
+<p class="ingress">En innføring i hvordan statistikk beskrives, hvorfor beskrivelsen betyr noe, og hvordan SSB tar vare på den – fra virkeligheten via fag, organisasjon og systemer, og tilbake til virkeligheten.</p>
+
+!!! warning "Utkast til kvalitetssikring"
+    Materialet er et utkast. Det som er tolkning eller ikke bekreftet, er merket <span class="ks">KS</span> i teksten og i figurene. Nederst i hvert kapittel kan du gi innspill. Se [Gi innspill](innspill.md).
+
+{figur("M0")}
+
+## Kapitlene
+
+| Kapittel | Lag | Spørsmål | Figurer |
+| --- | --- | --- | --- |
+{rader}
+
+## Hvor bør du begynne?
+
+**Er du ny i SSB eller vet lite om metadata?** Start med [inngangen](kapittel-0.md) og les kapitlene i rekkefølge. Hvert kapittel tar opp igjen det samme tallet – antall sysselsatte med arbeidssted i én kommune – så du kan følge det hele veien.
+
+**Kan du mye fra før og vil se helheten?** Les boksene «I sammenheng» nederst i hvert kapittel, og bruk [figuroversikten](figurer.md). Kapittel [3](kapittel-3.md) og [4](kapittel-4.md) handler om SSB og systemene, kapittel [6](kapittel-6.md) om KI.
+
+**Skal du holde en presentasjon?** Alle figurene finnes som [SVG](nedlasting/Metadata-i-SSB_figurer_svg.zip) og som [PowerPoint](nedlasting/Metadata-i-SSB_figurer.pptx).
+"""
+    (DOCS / "index.md").write_text(tekst, encoding="utf-8")
+
+
+def figuroversikt():
+    ut = ["# Figurer", "",
+          "Alle figurene i materialet, ordnet etter kapittel. Klikk på en figur for full størrelse. "
+          "Figurene er SVG i 1920 × 1080 og kan settes rett inn i PowerPoint.", "",
+          "Last ned alle: [SVG (zip)](nedlasting/Metadata-i-SSB_figurer_svg.zip) · "
+          "[PowerPoint med alle figurene](nedlasting/Metadata-i-SSB_figurer.pptx) · "
+          "[Scenarioøvelsen med kort som kan flyttes](nedlasting/M6b_arbeidsflate-med-kort.pptx)", ""]
+    for k in KAPITLER:
+        navn = "Inngang" if k["nr"] == "0" else f"Kapittel {k['nr']}"
+        ut += [f"## {navn} · {k['tittel']}", ""]
+        for f in k["figurer"]:
+            t, u = svgtekst(f)
+            ut += [f'<div class="figurkort" id="{f.lower()}" markdown>', "",
+                   f"[![{t}](figurer/{f}.svg){{ loading=lazy }}](figurer/{f}.svg)", "",
+                   f"**{f} {t}**  ", f"{u}  ", f"[Les i kapittelet]({k['fil']}#figur-{f.lower()}) · "
+                   f'<a href="figurer/{f}.svg" download>Last ned SVG</a>', "", "</div>", ""]
+    (DOCS / "figurer.md").write_text("\n".join(ut), encoding="utf-8")
+
+
+def innspillside():
+    rader = "\n".join(f'<tr><td><a href="{k["fil"].replace(".md", ".html")}#innspill">{"Inngang" if k["nr"]=="0" else "Kapittel " + k["nr"]} · {e(k["tittel"])}</a></td>'
+                      f'<td class="teller" data-kap="k{k["nr"]}">–</td></tr>' for k in KAPITLER)
+    tekst = f"""# Gi innspill
+
+Materialet er et utkast, og vi trenger hjelp til å kvalitetssikre det. Nederst i hvert kapittel finner du et skjema med punktene vi er usikre på, og plass til egne innspill.
+
+## Slik virker det
+
+1. **Fyll ut skjemaet** nederst i kapitlene du har lest. Du trenger ikke svare på alt.
+2. **Svarene lagres i nettleseren din** mens du skriver, så du kan ta en pause og komme tilbake. Ingenting sendes før du selv velger det.
+3. **Send innspillene** på en av disse måtene:
+    - *Send som sak på GitHub* åpner et nytt «issue» i repoet med svarene ferdig utfylt. Det krever en GitHub-konto, og saken blir synlig for alle som kan se repoet.
+    - *Send på e-post* åpner e-postprogrammet ditt med svarene i meldingen.
+    - *Kopier* eller *Last ned* hvis du heller vil lime inn svarene et annet sted.
+
+!!! note "Personvern"
+    Skjemaet lagrer svarene i nettleserens lokale lagring på denne maskinen. Nettstedet har ingen server og samler ikke inn noe. Navn og seksjon er valgfritt. Skriv ikke inn taushetsbelagte opplysninger.
+
+## Dine innspill så langt
+
+<table class="innspill-oversikt" markdown="0">
+<thead><tr><th>Kapittel</th><th>Utfylte felt</th></tr></thead>
+<tbody>
+{rader}
+</tbody>
+</table>
+
+<div class="knapper alle" markdown="0">
+<button type="button" data-alle="last-ned" class="primaer">Last ned alle innspill (.md)</button>
+<button type="button" data-alle="kopier">Kopier alle</button>
+<button type="button" data-alle="backup">Sikkerhetskopi (.json)</button>
+<label class="knapp-fil">Hent fra sikkerhetskopi<input type="file" accept=".json,application/json" data-alle="hent"></label>
+<button type="button" data-alle="tom" class="fare">Tøm alle</button>
+</div>
+<p class="status-alle" aria-live="polite"></p>
+"""
+    (DOCS / "innspill.md").write_text(tekst, encoding="utf-8")
+
+
+def kilder():
+    tekst = """# Kilder og kvalitetssikring
+
+## Kilder
+
+- Hustoft, A.G. og Sæbø, H.V.: [Noen sentrale begreper knyttet til metadata](https://www.ssb.no/a/metadata/definisjoner/begreper.pdf). SSB, Interne dokumenter 2006/3.
+- [GSIM-brosjyre](https://www.ssb.no/a/metadata/metadatadokumenter/GSIM-brosjyre.pdf). SSB.
+- [GSBPM versjon 5.1](https://WWW.istat.it/it/files//2021/09/GSBPM-v5_1.pdf). UNECE, januar 2019.
+- [Datatilstander SSB, Notater 2024/44](https://www.ssb.no/teknologi-og-innovasjon/metoder-og-dokumentasjon/datatilstander-ssb/_/attachment/inline/b8f5cc51-7acb-4bde-9719-dc74fd7b3379:5a5c1edd85647baa9ef591feb72da6b5315b1fa1/NOT2024-44.pdf). Standardutvalget, 2. utgave, oktober 2024.
+- [Dapla-manualen](https://manual.dapla.ssb.no).
+- [SSB Dataportal](https://dataportal.ssb.no).
+- [dapla-toolbelt-metadata](https://statisticsnorway.github.io/dapla-toolbelt-metadata/dapla_metadata.datasets.html): Datadoc henter kodeverk fra Klass.
+- Veikart for utvikling i SSB (internt).
+- [Anthropic: Donating the Model Context Protocol and establishing the Agentic AI Foundation](https://anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation), 9. desember 2025.
+- [Google: Data Commons MCP Server](https://developers.googleblog.com/datacommonsmcp/), 24. september 2025.
+- [Eurostat: An introduction to Large Language Models and their relevance for statistical offices](https://ec.europa.eu/eurostat/web/products-statistical-working-papers/w/ks-tc-24-001), 2024.
+- [AIML4OS WP12: Large language models](https://aiml4os.github.io/resources/deliverables/deliverable_12.1.pdf).
+- [BIS IFC: HLG-MOS-prosjektet om generativ KI i offisiell statistikk](https://www.bis.org/2026-07/ifcb66_17_rh.pdf).
+
+## Merking
+
+Det som er tolkning, eksempel eller ikke bekreftet, er merket på to måter:
+
+- I teksten med <span class="ks">KS: …</span>.
+- I figurene med grå stiplede felt, «?» eller etikettene FORSLAG, Diskusjon og Scenario. Bunnlinjen i hver figur sier hva som er tolkning.
+
+Punktene vi trenger svar på, står i skjemaet nederst i hvert kapittel. Se [Gi innspill](innspill.md).
+"""
+    (DOCS / "kilder.md").write_text(tekst, encoding="utf-8")
+
+
+def sporsmal_js():
+    import json
+    data = {f"k{k['nr']}": {"tittel": ("Inngang" if k["nr"] == "0" else "Kapittel " + k["nr"]) + " · " + k["tittel"],
+                            "fil": k["fil"], "ks": k["ks"]} for k in KAPITLER}
+    (DOCS / "js" / "innspill-sporsmal.js").write_text(
+        "// Generert av verktoy/bygg.py. Ikke rediger for hånd.\nwindow.INNSPILL_SPORSMAL = "
+        + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    sporsmal_js()
+    for k in KAPITLER:
+        side(k)
+    forside()
+    figuroversikt()
+    innspillside()
+    kilder()
+    print("Bygget", len(KAPITLER), "kapitler")

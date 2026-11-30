@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+<text x="60" y="92" font-family="Roboto Condensed, Arial Narrow, Arial, sans-serif" font-size="46" font-weight="bold" fill="#274247">Tallet før og etter</text>
+<text x="60" y="136" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="24" fill="#5e787a">Samme tall som i inngangen – nå med svar på spørsmålene</text>
+<line x1="60" y1="160" x2="1860" y2="160" stroke="#c3dcdc" stroke-width="1"/>
+<rect x="1764" y="62" width="96" height="30" rx="15" ry="15" fill="#274247" stroke="#274247" stroke-width="1"/>
+<text x="1812" y="82" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Oversikt</text>
+<circle cx="75" cy="205" r="15" fill="#274247" stroke="none" stroke-width="1"/>
+<text x="75" y="211" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="100" y="212" font-family="Roboto, Arial, sans-serif" font-size="24" font-weight="bold" fill="#274247" text-anchor="start">Før</text>
+<circle cx="595" cy="205" r="15" fill="#274247" stroke="none" stroke-width="1"/>
+<text x="595" y="211" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="620" y="212" font-family="Roboto, Arial, sans-serif" font-size="24" font-weight="bold" fill="#274247" text-anchor="start">Etter</text>
+<rect x="60" y="240" width="460" height="660" rx="2" ry="2" fill="#ffffff" stroke="#c3dcdc" stroke-width="1"/>
+<rect x="150" y="300" width="280" height="90" rx="2" ry="2" fill="#b6e8b8" stroke="#00824d" stroke-width="2"/>
+<text x="290" y="357" font-family="Roboto, Arial, sans-serif" font-size="32" font-weight="bold" fill="#274247" text-anchor="middle">[tall]</text>
+<rect x="100" y="460" width="380" height="46" rx="2" ry="2" fill="#f3f5f5" stroke="#b9c5c6" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="118" y="490" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#5e787a" text-anchor="start">Hva er talt?</text>
+<text x="462" y="491" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="bold" fill="#5e787a" text-anchor="end">?</text>
+<rect x="100" y="524" width="380" height="46" rx="2" ry="2" fill="#f3f5f5" stroke="#b9c5c6" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="118" y="554" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#5e787a" text-anchor="start">Hvem er med?</text>
+<text x="462" y="555" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="bold" fill="#5e787a" text-anchor="end">?</text>
+<rect x="100" y="588" width="380" height="46" rx="2" ry="2" fill="#f3f5f5" stroke="#b9c5c6" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="118" y="618" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#5e787a" text-anchor="start">Når gjelder det?</text>
+<text x="462" y="619" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="bold" fill="#5e787a" text-anchor="end">?</text>
+<rect x="100" y="652" width="380" height="46" rx="2" ry="2" fill="#f3f5f5" stroke="#b9c5c6" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="118" y="682" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#5e787a" text-anchor="start">Hvordan er det laget?</text>
+<text x="462" y="683" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="bold" fill="#5e787a" text-anchor="end">?</text>
+<rect x="100" y="716" width="380" height="46" rx="2" ry="2" fill="#f3f5f5" stroke="#b9c5c6" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="118" y="746" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#5e787a" text-anchor="start">Hvor sikkert er det?</text>
+<text x="462" y="747" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="bold" fill="#5e787a" text-anchor="end">?</text>
+<rect x="100" y="780" width="380" height="46" rx="2" ry="2" fill="#f3f5f5" stroke="#b9c5c6" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="118" y="810" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#5e787a" text-anchor="start">Kan det sammenlignes?</text>
+<text x="462" y="811" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="bold" fill="#5e787a" text-anchor="end">?</text>
+<polyline points="524,570 576,570" fill="none" stroke="#274247" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="576.0,570.0 563.0,576.0 563.0,564.0" fill="#274247"/>
+<rect x="580" y="240" width="820" height="660" rx="2" ry="2" fill="#ffffff" stroke="#274247" stroke-width="1"/>
+<rect x="620" y="300" width="280" height="90" rx="2" ry="2" fill="#b6e8b8" stroke="#00824d" stroke-width="2"/>
+<text x="760" y="357" font-family="Roboto, Arial, sans-serif" font-size="32" font-weight="bold" fill="#274247" text-anchor="middle">[tall]</text>
+<rect x="620" y="460" width="740" height="46" rx="2" ry="2" fill="#ecfeed" stroke="#00824d" stroke-width="1"/>
+<text x="638" y="490" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#274247" text-anchor="start">Hva er talt?</text>
+<text x="850" y="490" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" fill="#274247" text-anchor="start">sysselsatte etter arbeidssted</text>
+<rect x="1180" y="470" width="71" height="26" rx="13.0" ry="13.0" fill="#f0f8f9" stroke="#274247" stroke-width="1"/>
+<text x="1215.36" y="488.04" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#274247" text-anchor="middle">Vardef</text>
+<rect x="620" y="524" width="740" height="46" rx="2" ry="2" fill="#ecfeed" stroke="#00824d" stroke-width="1"/>
+<text x="638" y="554" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#274247" text-anchor="start">Hvem er med?</text>
+<text x="850" y="554" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" fill="#274247" text-anchor="start">populasjonen slik den er avgrenset</text>
+<rect x="1180" y="534" width="144" height="26" rx="13.0" ry="13.0" fill="#f0f8f9" stroke="#274247" stroke-width="1"/>
+<text x="1251.9" y="552.04" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#274247" text-anchor="middle">Om statistikken</text>
+<rect x="620" y="588" width="740" height="46" rx="2" ry="2" fill="#ecfeed" stroke="#00824d" stroke-width="1"/>
+<text x="638" y="618" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#274247" text-anchor="start">Når gjelder det?</text>
+<text x="850" y="618" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" fill="#274247" text-anchor="start">referansetiden for datasettet</text>
+<rect x="1180" y="598" width="79" height="26" rx="13.0" ry="13.0" fill="#f0f8f9" stroke="#274247" stroke-width="1"/>
+<text x="1219.42" y="616.04" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#274247" text-anchor="middle">Datadoc</text>
+<rect x="620" y="652" width="740" height="46" rx="2" ry="2" fill="#ecfeed" stroke="#00824d" stroke-width="1"/>
+<text x="638" y="682" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#274247" text-anchor="start">Hvordan er det laget?</text>
+<text x="850" y="682" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" fill="#274247" text-anchor="start">registerbasert, fra a-ordningen</text>
+<rect x="1180" y="662" width="144" height="26" rx="13.0" ry="13.0" fill="#f0f8f9" stroke="#274247" stroke-width="1"/>
+<text x="1251.9" y="680.04" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#274247" text-anchor="middle">Om statistikken</text>
+<rect x="620" y="716" width="740" height="46" rx="2" ry="2" fill="#ecfeed" stroke="#00824d" stroke-width="1"/>
+<text x="638" y="746" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#274247" text-anchor="start">Hvor sikkert er det?</text>
+<text x="850" y="746" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" fill="#274247" text-anchor="start">kvalitet og usikkerhet</text>
+<rect x="1180" y="726" width="87" height="26" rx="13.0" ry="13.0" fill="#f0f8f9" stroke="#274247" stroke-width="1"/>
+<text x="1223.48" y="744.04" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#274247" text-anchor="middle">Kvalitet</text>
+<rect x="620" y="780" width="740" height="46" rx="2" ry="2" fill="#ecfeed" stroke="#00824d" stroke-width="1"/>
+<text x="638" y="810" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#274247" text-anchor="start">Kan det sammenlignes?</text>
+<text x="850" y="810" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" fill="#274247" text-anchor="start">kommuneinndeling og versjon</text>
+<rect x="1180" y="790" width="63" height="26" rx="13.0" ry="13.0" fill="#f0f8f9" stroke="#274247" stroke-width="1"/>
+<text x="1211.3" y="808.04" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#274247" text-anchor="middle">Klass</text>
+<text x="940" y="330" font-family="Roboto, Arial, sans-serif" font-size="18" font-weight="bold" fill="#274247" text-anchor="start">Tallet er det samme.</text>
+<text x="940" y="358" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">Det er leseren som har forandret seg.</text>
+<circle cx="75" cy="950" r="15" fill="#274247" stroke="none" stroke-width="1"/>
+<text x="75" y="956" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="957" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" fill="#5e787a" text-anchor="start">Hvert svar finnes i et bestemt system og forklares i et bestemt kapittel. Sammen gjør de tallet til informasjon.</text>
+<rect x="1440" y="180" width="420" height="806" rx="2" ry="2" fill="#f0f8f9" stroke="#f0f8f9" stroke-width="1"/>
+<rect x="1440" y="180" width="420" height="5" rx="0" ry="0" fill="#00824d" stroke="#00824d" stroke-width="0.01"/>
+<text x="1468" y="228" font-family="Roboto, Arial, sans-serif" font-size="22" font-weight="bold" fill="#274247" text-anchor="start">Slik leser du figuren</text>
+<circle cx="1483" cy="266" r="15" fill="#274247" stroke="none" stroke-width="1"/>
+<text x="1483" y="272" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="1512" y="272" font-family="Roboto, Arial, sans-serif" font-size="20" font-weight="bold" fill="#274247" text-anchor="start">Før</text>
+<text x="1512" y="299" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">Et tall alene ser presist ut, men</text>
+<text x="1512" y="322" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">svarer ikke på noe av det en</text>
+<text x="1512" y="345" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">bruker trenger å vite.</text>
+<circle cx="1483" cy="388" r="15" fill="#274247" stroke="none" stroke-width="1"/>
+<text x="1483" y="394" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="1512" y="394" font-family="Roboto, Arial, sans-serif" font-size="20" font-weight="bold" fill="#274247" text-anchor="start">Etter</text>
+<text x="1512" y="421" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">Hvert spørsmål har et svar, og</text>
+<text x="1512" y="444" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">hvert svar har et hjem: Vardef,</text>
+<text x="1512" y="467" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">Klass, Datadoc, Om statistikken.</text>
+<circle cx="1483" cy="510" r="15" fill="#274247" stroke="none" stroke-width="1"/>
+<text x="1483" y="516" font-family="Roboto, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="1512" y="516" font-family="Roboto, Arial, sans-serif" font-size="20" font-weight="bold" fill="#274247" text-anchor="start">Reisen</text>
+<text x="1512" y="543" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">Det er dette materialet har</text>
+<text x="1512" y="566" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">handlet om: hvordan beskrivelsen</text>
+<text x="1512" y="589" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">lages, forvaltes og følger</text>
+<text x="1512" y="612" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" fill="#274247" text-anchor="start">tallet.</text>
+<rect x="60" y="1030" width="30" height="20" rx="2" ry="2" fill="#f3f5f5" stroke="#b9c5c6" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="100" y="1046" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="normal" fill="#274247" text-anchor="start">Ubesvart</text>
+<rect x="197.2" y="1030" width="30" height="20" rx="2" ry="2" fill="#ecfeed" stroke="#00824d" stroke-width="1"/>
+<text x="237.2" y="1046" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="normal" fill="#274247" text-anchor="start">Besvart</text>
+<rect x="326.0" y="1030" width="30" height="20" rx="2" ry="2" fill="#f0f8f9" stroke="#274247" stroke-width="1"/>
+<text x="366.0" y="1046" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="normal" fill="#274247" text-anchor="start">Hvor svaret ligger</text>
+<text x="1860" y="1046" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#5e787a" text-anchor="end">30.11.2026 · Utkast · Metadata i SSB, kapittel 7. Tallet og perioden er plassholdere.</text>
+</svg>
