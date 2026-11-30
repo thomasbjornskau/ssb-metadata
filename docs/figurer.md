@@ -6,6 +6,16 @@ Last ned alle: [SVG (zip)](nedlasting/Metadata-i-SSB_figurer_svg.zip) · [PowerP
 
 ## Inngang · Dette er metadata
 
+<div class="figurkort" id="k5" markdown>
+
+[![Tre slags metadata](figurer/K5.svg){ loading=lazy }](figurer/K5.svg)
+
+**K5 Tre slags metadata**  
+«Metadata» er ikke én ting: beskrivelsen av dataene, av statistikken og av produksjonen  
+[Les i kapittelet](kapittel-0.md#figur-k5) · <a href="figurer/K5.svg" download>Last ned SVG</a>
+
+</div>
+
 <div class="figurkort" id="m0" markdown>
 
 [![Reisen gjennom metadata](figurer/M0.svg){ loading=lazy }](figurer/M0.svg)
@@ -101,16 +111,6 @@ Hvilke informasjonsobjekter som skapes og brukes i de åtte fasene i GSBPM
 </div>
 
 ## Kapittel 3 · I Statistisk sentralbyrå
-
-<div class="figurkort" id="k5" markdown>
-
-[![Tre slags metadata](figurer/K5.svg){ loading=lazy }](figurer/K5.svg)
-
-**K5 Tre slags metadata**  
-«Metadata» er ikke én ting: beskrivelsen av dataene, av statistikken og av produksjonen  
-[Les i kapittelet](kapittel-3.md#figur-k5) · <a href="figurer/K5.svg" download>Last ned SVG</a>
-
-</div>
 
 <div class="figurkort" id="m3a" markdown>
 

@@ -32,6 +32,11 @@ I SSB skiller vi mellom tre slags metadata. De svarer på hvert sitt spørsmål 
 
 En som skal tolke ett eneste tall, trenger som regel litt av alle tre.
 
+<figure class="figur" id="figur-k5" markdown="span">
+  [![Tre slags metadata. «Metadata» er ikke én ting: beskrivelsen av dataene, av statistikken og av produksjonen](figurer/K5.svg){ loading=lazy }](figurer/K5.svg)
+  <figcaption>Figur K5. Tre slags metadata · <a href="figurer/K5.svg" download>Last ned SVG</a></figcaption>
+</figure>
+
 ### Hvorfor dette er vanskeligere enn det høres ut
 
 Metadata blir ikke laget én gang, av én person, i ett system. Definisjonen skrives av én seksjon, klassifikasjonen forvaltes av en annen, datasettet dokumenteres av teamet som lager statistikken, og teksten på ssb.no skrives ved publisering. Alt dette må henge sammen, ellers faller tallet fra hverandre på veien til brukeren.
@@ -93,8 +98,17 @@ Les kapitlene i rekkefølge. Hvert kapittel har et kort essay og noen figurer, o
 </div>
 <textarea data-k="k0.ks3.kommentar" rows="2" placeholder="Hva er riktig? Hvor står det? (valgfritt)"></textarea>
 </fieldset>
+<fieldset class="ks-punkt" data-sporsmal="Stemmer koblingen mellom de tre slagene og GSIM-gruppene i K5?">
+<legend>Stemmer koblingen mellom de tre slagene og GSIM-gruppene i K5?</legend>
+<div class="valg">
+<label><input type="radio" name="k0.ks4.vurdering" value="stemmer" data-k="k0.ks4.vurdering"> Teksten stemmer</label>
+<label><input type="radio" name="k0.ks4.vurdering" value="stemmer-ikke" data-k="k0.ks4.vurdering"> Må rettes</label>
+<label><input type="radio" name="k0.ks4.vurdering" value="vet-ikke" data-k="k0.ks4.vurdering"> Vet ikke</label>
+</div>
+<textarea data-k="k0.ks4.kommentar" rows="2" placeholder="Hva er riktig? Hvor står det? (valgfritt)"></textarea>
+</fieldset>
 <h3>Andre innspill</h3>
-<label class="felt">Hva gjelder det?<select data-k="k0.gjelder"><option value="">Velg</option><option value="tekst">Teksten</option><option value="M0">M0 Reisen gjennom metadata</option><option value="annet">Annet</option></select></label>
+<label class="felt">Hva gjelder det?<select data-k="k0.gjelder"><option value="">Velg</option><option value="tekst">Teksten</option><option value="K5">K5 Tre slags metadata</option><option value="M0">M0 Reisen gjennom metadata</option><option value="annet">Annet</option></select></label>
 <label class="felt">Hva er feil, uklart eller mangler?<textarea data-k="k0.feil" rows="4"></textarea></label>
 <label class="felt">Forslag til endring<textarea data-k="k0.forslag" rows="3"></textarea></label>
 <label class="felt">Navn og seksjon (valgfritt)<input type="text" data-k="k0.navn"></label>

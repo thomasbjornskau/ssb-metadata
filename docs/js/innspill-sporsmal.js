@@ -6,7 +6,8 @@ window.INNSPILL_SPORSMAL = {
   "ks": [
    "Er definisjonen «det vi trenger for å finne, forstå, bruke og stole på data» god nok, eller bør den forankres i en kilde (metadatastrategien, FAIR)?",
    "Er de tre slagene metadata (om dataene, om statistikken, om produksjonen) riktig beskrevet?",
-   "Er U-kartet med sju kapitler en god inngang for nyansatte?"
+   "Er U-kartet med sju kapitler en god inngang for nyansatte?",
+   "Stemmer koblingen mellom de tre slagene og GSIM-gruppene i K5?"
   ]
  },
  "k1": {

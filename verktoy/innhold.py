@@ -9,7 +9,7 @@ KAPITLER = [
 # ------------------------------------------------------------------ 0
 dict(nr="0", fil="kapittel-0.md", tittel="Dette er metadata", lag="Inngang",
      sporsmal="Hvorfor er et tall alene verdiløst?",
-     figurer=["M0"],
+     figurer=["K5", "M0"],
      tekst=r"""
 ### Et tall alene
 
@@ -41,6 +41,8 @@ I SSB skiller vi mellom tre slags metadata. De svarer på hvert sitt spørsmål 
 
 En som skal tolke ett eneste tall, trenger som regel litt av alle tre.
 
+{{FIG:K5}}
+
 ### Hvorfor dette er vanskeligere enn det høres ut
 
 Metadata blir ikke laget én gang, av én person, i ett system. Definisjonen skrives av én seksjon, klassifikasjonen forvaltes av en annen, datasettet dokumenteres av teamet som lager statistikken, og teksten på ssb.no skrives ved publisering. Alt dette må henge sammen, ellers faller tallet fra hverandre på veien til brukeren.
@@ -70,7 +72,8 @@ Les kapitlene i rekkefølge. Hvert kapittel har et kort essay og noen figurer, o
      sammenheng=None,
      ks=["Er definisjonen «det vi trenger for å finne, forstå, bruke og stole på data» god nok, eller bør den forankres i en kilde (metadatastrategien, FAIR)?",
          "Er de tre slagene metadata (om dataene, om statistikken, om produksjonen) riktig beskrevet?",
-         "Er U-kartet med sju kapitler en god inngang for nyansatte?"]),
+         "Er U-kartet med sju kapitler en god inngang for nyansatte?",
+         "Stemmer koblingen mellom de tre slagene og GSIM-gruppene i K5?"]),
 # ------------------------------------------------------------------ 1
 dict(nr="1", fil="kapittel-1.md", tittel="For å beskrive virkeligheten", lag="Innhold",
      sporsmal="Hva er det statistikken beskriver?",
@@ -155,15 +158,13 @@ Det viktigste med modellene er ikke detaljene, men at de finnes. Når SSB, Stati
 # ------------------------------------------------------------------ 3
 dict(nr="3", fil="kapittel-3.md", tittel="I Statistisk sentralbyrå", lag="Organisasjon (innover)",
      sporsmal="Hvem eier og har ansvar for metadataene?",
-     figurer=["K5", "M3a", "M3b", "M3c"],
+     figurer=["M3a", "M3b", "M3c"],
      tekst=r"""
 **Ingress.** Hvem i SSB eier beskrivelsene, hvem har ansvar for at de er riktige, og når blir de laget? Felles metadata er først og fremst et spørsmål om ansvar og samarbeid. Teknologien kommer etterpå.
 
 **Tallet.** Hvem eier definisjonen av «sysselsatt»? Hvem forvalter kommuneinndelingen? Hvem svarer hvis noen spør hvorfor tallet endret seg? <span class="ks">KS: konkrete seksjoner</span>
 
 SSB lager offisiell statistikk etter statistikkloven. <span class="ks">KS: lovhenvisning og formulering</span> Hver statistikk har en ansvarlig seksjon, og det ansvaret omfatter også beskrivelsen av statistikken. Men mye av det som beskriver én statistikk, deles med mange andre. Definisjonen av «sysselsatt», næringsstandarden og kommuneinndelingen brukes på tvers av fagområder. Derfor må noen eie dem på vegne av alle.
-
-{{FIG:K5}}
 
 Det gir to slags ansvar. **Statistikkansvaret** ligger hos seksjonen som lager statistikken: datasettene, teksten om statistikken og publiseringen. **Felles metadata** (definisjoner, klassifikasjoner, kodelister) har egne eiere, og endringer i dem påvirker mange statistikker samtidig. Tre aktører går igjen: Standardutvalget, statistikkseksjonene og team metadata. <span class="ks">KS: hvordan eierskap til variabeldefinisjoner og klassifikasjoner er organisert i dag</span>
 

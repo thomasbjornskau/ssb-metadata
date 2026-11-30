@@ -8,11 +8,6 @@
 
 SSB lager offisiell statistikk etter statistikkloven. <span class="ks">KS: lovhenvisning og formulering</span> Hver statistikk har en ansvarlig seksjon, og det ansvaret omfatter også beskrivelsen av statistikken. Men mye av det som beskriver én statistikk, deles med mange andre. Definisjonen av «sysselsatt», næringsstandarden og kommuneinndelingen brukes på tvers av fagområder. Derfor må noen eie dem på vegne av alle.
 
-<figure class="figur" id="figur-k5" markdown="span">
-  [![Tre slags metadata. «Metadata» er ikke én ting: beskrivelsen av dataene, av statistikken og av produksjonen](figurer/K5.svg){ loading=lazy }](figurer/K5.svg)
-  <figcaption>Figur K5. Tre slags metadata · <a href="figurer/K5.svg" download>Last ned SVG</a></figcaption>
-</figure>
-
 Det gir to slags ansvar. **Statistikkansvaret** ligger hos seksjonen som lager statistikken: datasettene, teksten om statistikken og publiseringen. **Felles metadata** (definisjoner, klassifikasjoner, kodelister) har egne eiere, og endringer i dem påvirker mange statistikker samtidig. Tre aktører går igjen: Standardutvalget, statistikkseksjonene og team metadata. <span class="ks">KS: hvordan eierskap til variabeldefinisjoner og klassifikasjoner er organisert i dag</span>
 
 <figure class="figur" id="figur-m3a" markdown="span">
@@ -113,7 +108,7 @@ Noen termer er fortsatt i bevegelse, og det skal kapittelet si ærlig. Et eksemp
 <textarea data-k="k3.ks7.kommentar" rows="2" placeholder="Hva er riktig? Hvor står det? (valgfritt)"></textarea>
 </fieldset>
 <h3>Andre innspill</h3>
-<label class="felt">Hva gjelder det?<select data-k="k3.gjelder"><option value="">Velg</option><option value="tekst">Teksten</option><option value="K5">K5 Tre slags metadata</option><option value="M3a">M3a Hvem har ansvar for hva</option><option value="M3b">M3b Samme begrep, tre navn</option><option value="M3c">M3c Statistikkprodukt og dataprodukt</option><option value="annet">Annet</option></select></label>
+<label class="felt">Hva gjelder det?<select data-k="k3.gjelder"><option value="">Velg</option><option value="tekst">Teksten</option><option value="M3a">M3a Hvem har ansvar for hva</option><option value="M3b">M3b Samme begrep, tre navn</option><option value="M3c">M3c Statistikkprodukt og dataprodukt</option><option value="annet">Annet</option></select></label>
 <label class="felt">Hva er feil, uklart eller mangler?<textarea data-k="k3.feil" rows="4"></textarea></label>
 <label class="felt">Forslag til endring<textarea data-k="k3.forslag" rows="3"></textarea></label>
 <label class="felt">Navn og seksjon (valgfritt)<input type="text" data-k="k3.navn"></label>
