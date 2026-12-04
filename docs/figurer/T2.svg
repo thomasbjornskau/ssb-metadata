@@ -12,7 +12,8 @@
 <line x1="139.0" y1="375" x2="139.0" y2="424" stroke="#274247" stroke-width="2"/>
 <polygon points="139.0,438 132.0,424 146.0,424" fill="#274247"/>
 <rect x="60" y="495" width="158" height="180" rx="2" fill="#ecfeed" stroke="#00824d" stroke-width="1"/>
-<text x="74" y="532" font-family="Roboto, Arial, sans-serif" font-size="17" font-weight="bold" font-style="normal" fill="#274247" text-anchor="start">Statistikkmål</text>
+<text x="74" y="532" font-family="Roboto, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" fill="#274247" text-anchor="start">Statistisk</text>
+<text x="74" y="556" font-family="Roboto, Arial, sans-serif" font-size="15" font-weight="bold" font-style="normal" fill="#274247" text-anchor="start">mål</text>
 <text x="74" y="610" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" font-style="normal" fill="#274247" text-anchor="start">Hvilken</text>
 <text x="74" y="632" font-family="Open Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="normal" font-style="normal" fill="#274247" text-anchor="start">beregning</text>
 <rect x="228" y="245" width="158" height="130" rx="2" fill="#ffffff" stroke="#cdd3d4" stroke-width="1"/>

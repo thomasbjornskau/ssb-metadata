@@ -94,7 +94,7 @@ window.INNSPILL_SPORSMAL = {
    "Er det nyttig å legge Weavers tre nivåer over U-en, eller blir det to modeller av det samme?",
    "Er skillet mellom korrekt (nivå A) og forstått (nivå B) nyttig for formidlingsarbeidet i SSB?",
    "Stemmer koblingen mellom de fire verbene (finne, forstå, bruke, stole på) og nivåene i T1?",
-   "Er de åtte begrepene i T2 riktig avgrenset, og bør vi skrive «statistikkmål» eller «statistisk mål»?",
+   "Er de åtte begrepene i T2 riktig avgrenset? Figur S2 og T2 bruker «statistisk mål», Statistikkbanken bruker «statistikkmål». Hvilket bør gjelde?",
    "Hvordan forholder de åtte begrepene seg til variabel, presisert variabel og variabelforekomst?"
   ]
  },

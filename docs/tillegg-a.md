@@ -36,7 +36,7 @@ Hva betyr nivå A i praksis? En tabelltittel i Statistikkbanken er et lite metad
   <figcaption>Figur T2. Hva et tall består av · <a href="figurer/T2.svg" download>Last ned SVG</a></figcaption>
 </figure>
 
-Begrepene er de samme som i kapittel 1 og 2, sett fra tabellen og ikke fra produksjonen. Enhetstype og populasjon er grepene fra [kapittel 1](kapittel-1.md). Den kvantitative og den kategoriske variabelen er variabler i betydningen fra [kapittel 2](kapittel-2.md), og den kategoriske bygger på en klassifikasjon eller kodeliste. Statistikkmål, måleenhet og tid er det som gjør en variabel til et publisert tall. <span class="ks">KS: forholdet mellom de åtte begrepene og variabel, presisert variabel og variabelforekomst</span>
+Begrepene er de samme som i kapittel 1 og 2, sett fra tabellen og ikke fra produksjonen. Enhetstype og populasjon er grepene fra [kapittel 1](kapittel-1.md). Den kvantitative og den kategoriske variabelen er variabler i betydningen fra [kapittel 2](kapittel-2.md), og den kategoriske bygger på en klassifikasjon eller kodeliste. Statistisk mål, måleenhet og tid er det som gjør en variabel til et publisert tall. <span class="ks">KS: forholdet mellom de åtte begrepene og variabel, presisert variabel og variabelforekomst</span>
 
 !!! tip "Øvelse: Hva er hva i tabellen?"
     Prøv selv på 14 ekte tabeller fra like mange statistikkområder. Du plasserer bitene av tittelen på begrepene, og ser hvordan hvert område har løst det i praksis. [Åpne øvelsen](ovelse/hva-er-hva.html)
@@ -77,8 +77,8 @@ Begrepene er de samme som i kapittel 1 og 2, sett fra tabellen og ikke fra produ
 </div>
 <textarea data-k="kA.ks3.kommentar" rows="2" placeholder="Hva er riktig? Hvor står det? (valgfritt)"></textarea>
 </fieldset>
-<fieldset class="ks-punkt" data-sporsmal="Er de åtte begrepene i T2 riktig avgrenset, og bør vi skrive «statistikkmål» eller «statistisk mål»?">
-<legend>Er de åtte begrepene i T2 riktig avgrenset, og bør vi skrive «statistikkmål» eller «statistisk mål»?</legend>
+<fieldset class="ks-punkt" data-sporsmal="Er de åtte begrepene i T2 riktig avgrenset? Figur S2 og T2 bruker «statistisk mål», Statistikkbanken bruker «statistikkmål». Hvilket bør gjelde?">
+<legend>Er de åtte begrepene i T2 riktig avgrenset? Figur S2 og T2 bruker «statistisk mål», Statistikkbanken bruker «statistikkmål». Hvilket bør gjelde?</legend>
 <div class="valg">
 <label><input type="radio" name="kA.ks4.vurdering" value="stemmer" data-k="kA.ks4.vurdering"> Teksten stemmer</label>
 <label><input type="radio" name="kA.ks4.vurdering" value="stemmer-ikke" data-k="kA.ks4.vurdering"> Må rettes</label>

@@ -427,7 +427,7 @@ Hva betyr nivå A i praksis? En tabelltittel i Statistikkbanken er et lite metad
 
 {{FIG:T2}}
 
-Begrepene er de samme som i kapittel 1 og 2, sett fra tabellen og ikke fra produksjonen. Enhetstype og populasjon er grepene fra [kapittel 1](kapittel-1.md). Den kvantitative og den kategoriske variabelen er variabler i betydningen fra [kapittel 2](kapittel-2.md), og den kategoriske bygger på en klassifikasjon eller kodeliste. Statistikkmål, måleenhet og tid er det som gjør en variabel til et publisert tall. <span class="ks">KS: forholdet mellom de åtte begrepene og variabel, presisert variabel og variabelforekomst</span>
+Begrepene er de samme som i kapittel 1 og 2, sett fra tabellen og ikke fra produksjonen. Enhetstype og populasjon er grepene fra [kapittel 1](kapittel-1.md). Den kvantitative og den kategoriske variabelen er variabler i betydningen fra [kapittel 2](kapittel-2.md), og den kategoriske bygger på en klassifikasjon eller kodeliste. Statistisk mål, måleenhet og tid er det som gjør en variabel til et publisert tall. <span class="ks">KS: forholdet mellom de åtte begrepene og variabel, presisert variabel og variabelforekomst</span>
 
 !!! tip "Øvelse: Hva er hva i tabellen?"
     Prøv selv på 14 ekte tabeller fra like mange statistikkområder. Du plasserer bitene av tittelen på begrepene, og ser hvordan hvert område har løst det i praksis. [Åpne øvelsen](ovelse/hva-er-hva.html)
@@ -436,7 +436,7 @@ Begrepene er de samme som i kapittel 1 og 2, sett fra tabellen og ikke fra produ
      ks=["Er det nyttig å legge Weavers tre nivåer over U-en, eller blir det to modeller av det samme?",
          "Er skillet mellom korrekt (nivå A) og forstått (nivå B) nyttig for formidlingsarbeidet i SSB?",
          "Stemmer koblingen mellom de fire verbene (finne, forstå, bruke, stole på) og nivåene i T1?",
-         "Er de åtte begrepene i T2 riktig avgrenset, og bør vi skrive «statistikkmål» eller «statistisk mål»?",
+         "Er de åtte begrepene i T2 riktig avgrenset? Figur S2 og T2 bruker «statistisk mål», Statistikkbanken bruker «statistikkmål». Hvilket bør gjelde?",
          "Hvordan forholder de åtte begrepene seg til variabel, presisert variabel og variabelforekomst?"]),
 # ------------------------------------------------------------------ B
 dict(nr="B", fil="tillegg-b.md", tittel="Når beskrivelsen møter maskinen", lag="Systemer og KI",

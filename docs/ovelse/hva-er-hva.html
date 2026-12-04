@@ -52,6 +52,12 @@
   .chip.bad{border:2px solid var(--red);background:var(--redbg);padding:9px 13px 7px}
   .chip.val{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:1.5rem;color:var(--g4)}
   .hint{color:var(--gt);font-size:.9rem;margin:0 0 14px}
+  .chip.impl{border:1.5px dashed var(--l3);background:var(--l1);color:var(--lt);padding:9px 13px 7px}
+  .chip.impl .lab{color:var(--lt)}
+  .cbtn em.sys{font-style:normal;font-size:.78rem;color:var(--g4);font-weight:600;margin-top:4px}
+  .cbtn em.sys.u{color:var(--gt);font-style:italic;font-weight:400}
+  .systool{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:10px;font-size:.88rem;color:var(--gt)}
+  .linkbtn{background:none;border:0;padding:4px 0;color:var(--g4);font-weight:600;text-decoration:underline;font-size:.9rem}
 
   .concepts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .cbtn{background:#fff;border:1px solid var(--ln);padding:10px 12px;text-align:left;color:var(--m5);display:flex;flex-direction:column;gap:2px}
@@ -59,6 +65,7 @@
   .cbtn span{font-size:.8rem;color:var(--gt);line-height:1.3}
   .cbtn:hover:not(:disabled){border-color:var(--m5)}
   .cbtn:disabled{opacity:.45;cursor:default}
+  .concepts.done .cbtn:disabled{opacity:1}
   .cbtn.sv{border-left:5px solid var(--g4)} .cbtn.kv{border-left:5px solid var(--l3)}
   .groups{display:flex;gap:20px;font-size:.8rem;color:var(--gt);margin:10px 0 0}
   .groups i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
@@ -112,7 +119,7 @@
   <!-- INTRO -->
   <section id="intro" class="card accent">
     <h2>Øvelse til tillegg A</h2>
-    <p>En tabelltittel i Statistikkbanken er et lite metadatasystem. Her øver du på å se hvilke begreper den består av: statistikkmål, variabel, enhetstype, måleenhet, populasjon, tid og verdi. Begrepene er forklart i <a href="../tillegg-a.html#nivå-a-forstørret">tillegg A</a> (figur T2), og bygger på <a href="../kapittel-1.html">kapittel 1</a> og <a href="../kapittel-2.html">kapittel 2</a>.</p>
+    <p>En tabelltittel i Statistikkbanken er et lite metadatasystem. Her øver du på å se hvilke begreper den består av: statistisk mål, variabel, enhetstype, måleenhet, populasjon, tid og verdi. Begrepene er forklart i <a href="../tillegg-a.html#nivå-a-forstørret">tillegg A</a> (figur T2), og bygger på <a href="../kapittel-1.html">kapittel 1</a> og <a href="../kapittel-2.html">kapittel 2</a>.</p>
     <h3 style="margin-top:18px">Slik spiller du</h3>
     <ol>
       <li>Klikk på en bit av tabelltittelen.</li>
@@ -135,9 +142,12 @@
       <div class="sentence" id="sentence" role="group" aria-label="Biter av tabelltittelen"></div>
       <p class="hint" id="hint">Velg en bit, og deretter et begrep.</p>
       <div class="concepts" id="concepts"></div>
+      <div class="systool"><button class="linkbtn" id="sysbtn" type="button">Hvor ligger dette i SSB?</button>
+        <span class="sysnote hidden" id="sysnote">Etter figur S2 i <a href="../kapittel-4.html#figur-s2">kapittel 4</a>. Det som står i kursiv, er ikke avklart. Gjelder begrepene generelt, ikke hver enkelt statistikk.</span></div>
       <div class="actions">
         <button class="btn" id="check" disabled>Sjekk</button>
         <button class="btn ghost" id="reset">Start eksempelet på nytt</button>
+        <button class="btn ghost hidden" id="whole">Vis det tittelen ikke sier</button>
         <button class="btn ghost hidden" id="next">Neste eksempel →</button>
         <span class="score" id="score"></span>
       </div>
@@ -174,7 +184,7 @@
 
 <script>
 const C = {
-  mal:   {n:"Statistikkmål", d:"Hvilken beregning: antall, sum, andel, median, indeks, rate", g:"sv"},
+  mal:   {n:"Statistisk mål", d:"Hvilken beregning: antall, sum, andel, median, indeks, rate", g:"sv"},
   var:   {n:"Variabel (kvantitativ)", d:"Det målbare fenomenet tallet handler om", g:"sv"},
   enh:   {n:"Enhetstype", d:"Hva som telles: personer, husholdninger, dyr …", g:"sv"},
   me:    {n:"Måleenhet", d:"Hvordan verdien uttrykkes: kroner, prosent, tonn", g:""},
@@ -184,39 +194,58 @@ const C = {
   verdi: {n:"Verdi", d:"Selve tallet", g:""}
 };
 const ORDER = ["mal","var","enh","me","pop","kat","tid","verdi"];
+// Hvor begrepene dokumenteres i SSB, etter figur S2 i kapittel 4. u = ikke avklart.
+const SYS = {
+  mal:{s:"Statistikkbanken (tabellen)"},
+  var:{s:"Vardef (definisjonen)"},
+  enh:{s:"Vardef (enhetstyper). For datasettet: ikke avklart", u:true},
+  me:{s:"Statistikkbanken. Vardef har feltet måletype"},
+  pop:{s:"Ikke avklart, kanskje Datadoc", u:true},
+  kat:{s:"Klass (kodeverk). Vardef viser til den"},
+  tid:{s:"Statistikkbanken (tabellen)"},
+  verdi:{s:"Statistikkbanken (publisert)"}
+};
 
 const EX = [
 { omr:"Arbeid og lønn", tab:"06445", q:"Hvor stor andel av befolkningen er sysselsatt?",
-  orig:"Sysselsatte i prosent av befolkningen 15–74 år, etter region, kjønn og alder. 4. kvartal",
+  orig:"Kjønn-, bosted- og aldersfordeling (7 grupper), etter andel sysselsatte i befolkningen. 4. kvartal (K)",
   tok:[
-   {t:"Sysselsatte", c:"var", why:"Fenomenet som måles: å være i arbeid i referanseuka."},
+   {t:"Sysselsatte", c:"var", why:"Fenomenet som måles: å ha arbeid i en bestemt referanseperiode."},
    {t:"i prosent", c:"me", alt:["mal"], why:"Måleenheten er prosent. Samtidig avslører «i prosent av» at det statistiske målet er en andel, så begge svar godtas."},
    {t:"av befolkningen 15–74 år", c:"pop", why:"Populasjonen: nevneren i andelen. Uten den vet vi ikke hva 68,2 er en andel av."},
-   {t:"etter region, kjønn og alder", c:"kat", why:"Tre kategoriske variabler som tallene fordeles etter."},
+   {t:"etter region, kjønn og alder", c:"kat", why:"Tre kategoriske variabler som tallene fordeles etter. Regionen er bosted, ikke arbeidssted."},
    {t:"4. kvartal 2025", c:"tid", why:"Perioden tallet gjelder."},
    {t:"68,2", c:"verdi", v:true, why:"Hele landet, begge kjønn, 15–74 år."}],
-  impl:[["mal","Andel. Det står ikke som ord, men ligger i «i prosent av»."],["enh","Personer. Tittelen nevner befolkningen, men ikke at det er personer som telles."]],
-  lesson:"Arbeidsmarkedsstatistikken pakker mål, måleenhet og populasjon inn i én formulering: «i prosent av befolkningen 15–74 år». Det er presist for den som kan lese det, og tett for den som ikke kan." },
+  impl:[["mal","Andel","Det står ikke som ord, men ligger i «i prosent av»."],
+        ["enh","Personer","Tittelen nevner befolkningen, men ikke at det er personer som telles."]],
+  lesson:"Arbeidsmarkedsstatistikken pakker mål, måleenhet og populasjon inn i én formulering: «i prosent av befolkningen 15–74 år». Legg merke til at tabellnavnet i Statistikkbanken er bygd helt annerledes enn statistikkvariabelen. Det er to tekster om det samme tallet." },
 
 { omr:"Befolkning", tab:"07459", q:"Hvor mange bor i Norge?",
-  orig:"Befolkning, etter region, kjønn, alder og år",
+  orig:"Alders- og kjønnsfordeling i kommuner, fylker og hele landets befolkning (K)",
   tok:[
    {t:"Befolkning", c:"var", alt:["pop"], why:"Fenomenet som telles. Her er variabelen og populasjonen nesten det samme: alle som er bosatt."},
    {t:"etter kjønn og alder", c:"kat", why:"Kategoriske variabler. Tallet under er summen for alle."},
    {t:"1. januar 2026", c:"tid", why:"Et tidspunkt, ikke en periode. Befolkningen er en bestand som telles på en bestemt dato."},
    {t:"personer", c:"enh", alt:["me"], why:"Enhetstypen er person. I tabellen er dette også oppgitt som enhet for tallet, så måleenhet godtas."},
    {t:"5 627 400", c:"verdi", v:true, why:"Hele landet, begge kjønn, alle aldre."}],
-  impl:[["mal","Antall."],["pop","Hvem som regnes som bosatt (folkeregistrert) står i dokumentasjonen, ikke i tittelen."],["tid","I Statistikkbanken står bare «2026». At det betyr 1. januar, må man vite."]],
+  impl:[["mal","Antall","Står ikke i tittelen."],
+        ["me","Antall personer","Står i enhetsfeltet i tabellen, ikke i tittelen."],
+        ["pop","Bosatte i Norge","Hvem som regnes som bosatt, står i dokumentasjonen."],
+        ["tid",null,"I Statistikkbanken står bare «2026». At det betyr 1. januar, må man vite."]],
   lesson:"Befolkningsstatistikken teller en <b>bestand</b> på en dato. Sammenlikn med overnattinger eller anmeldte lovbrudd, som teller hendelser gjennom en periode." },
 
 { omr:"Innvandring", tab:"05184", q:"Hvor mange innvandrere bor i Norge?",
   orig:"Innvandrere, etter kjønn og landbakgrunn",
   tok:[
    {t:"Innvandrere", c:"var", alt:["pop"], why:"Statistikkvariabelen. «Innvandrer» er en presist definert gruppe, så den avgrenser også populasjonen."},
-   {t:"etter kjønn og landbakgrunn", c:"kat", why:"Landbakgrunn er en klassifikasjonsvariabel med egen definisjon og egen historie: definisjonen ble endret i 2003."},
+   {t:"etter kjønn og landbakgrunn", c:"kat", why:"Landbakgrunn er en kategorisk variabel som konstrueres ut fra fødeland i tre generasjoner: eget, foreldrenes og besteforeldrenes."},
    {t:"2026", c:"tid", why:"Gjelder 1. januar 2026."},
    {t:"987 121", c:"verdi", v:true, why:"Alle land, begge kjønn."}],
-  impl:[["enh","Personer."],["mal","Antall."],["var","Definisjonen: født i utlandet av to utenlandsfødte foreldre og fire utenlandsfødte besteforeldre. Den står ikke i tittelen."]],
+  impl:[["enh","Personer",""],
+        ["mal","Antall",""],
+        ["me","Antall personer",""],
+        ["pop","Bosatte i Norge 1. januar",""],
+        ["var",null,"Definisjonen: født i utlandet av to utenlandsfødte foreldre og fire utenlandsfødte besteforeldre. Den står ikke i tittelen."]],
   lesson:"Her bærer et enkelt ord en lang definisjon. Innvandringsstatistikken er et godt eksempel på at <b>variabeldefinisjonen</b> gjør jobben tittelen ikke kan." },
 
 { omr:"Priser", tab:"14700", q:"Hvor mye har prisene steget?",
@@ -228,11 +257,12 @@ const EX = [
    {t:"2025 = 100", c:"me", why:"Måleenheten er indekspoeng med 2025 som basis. Uten basisåret betyr tallet ingenting."},
    {t:"oktober 2026", c:"tid", why:"En måned."},
    {t:"104,3", c:"verdi", v:true, why:"Totalindeksen. Prisene er 4,3 prosent høyere enn gjennomsnittet for 2025."}],
-  impl:[["enh","Prisobservasjoner av varer og tjenester. Ingen personer telles."],["pop","Hvilket forbruk som er med (husholdningenes konsum i Norge), står i dokumentasjonen."]],
+  impl:[["enh","Prisobservasjoner","Varer og tjenester, ikke personer."],
+        ["pop","Husholdningenes konsum","Hvilket forbruk som er med, står i dokumentasjonen."]],
   lesson:"Prisstatistikken har gjort måleenheten til en del av navnet: «2025=100». Når basisåret flyttes, endres alle tallene, uten at prisene har endret seg. Tabellen har også 12-månedersendringen (3,6 prosent) som egen statistikkvariabel." },
 
 { omr:"Inntekt og formue", tab:"06946", q:"Hva tjener en typisk husholdning?",
-  orig:"Inntekt for husholdninger, etter husholdningstype. Antall og median",
+  orig:"Inntekt for husholdninger, etter husholdningstype. Antall og median (F)",
   tok:[
    {t:"Samlet inntekt", c:"var", why:"Fenomenet: summen av yrkesinntekter, kapitalinntekter og overføringer."},
    {t:"median", c:"mal", why:"Det statistiske målet. Halvparten av husholdningene har mer, halvparten mindre."},
@@ -241,43 +271,49 @@ const EX = [
    {t:"etter husholdningstype", c:"kat", why:"Kategorisk variabel: enslige, par med barn osv."},
    {t:"2024", c:"tid", why:"Inntektsåret."},
    {t:"856 300", c:"verdi", v:true, why:"Alle husholdningstyper, hele landet."}],
-  impl:[["pop","Hvilke husholdninger som er med, og hva som regnes som en husholdning, står i dokumentasjonen."],["me","Kroner i løpende priser. Det sier tittelen ikke."]],
+  impl:[["pop","Husholdninger i Norge","Hvilke husholdninger som er med, og hva som regnes som en husholdning, står i dokumentasjonen."],
+        ["me",null,"Kroner i løpende priser. Det sier tittelen ikke."]],
   lesson:"Inntektsstatistikken lar <b>enhetstypen</b> gjøre mye arbeid. Median inntekt per husholdning og per person er to ulike tall om de samme pengene." },
 
 { omr:"Arbeid og lønn", tab:"11418", q:"Hva tjener en sykepleier?",
-  orig:"Yrkesfordelt månedslønn, etter statistikkmål, yrke, sektor, kjønn og arbeidstid",
+  orig:"Yrkesfordelt månedslønn, etter sektor, kjønn og arbeidstid",
   tok:[
-   {t:"Månedslønn", c:"var", why:"Fenomenet: avtalt lønn, uregelmessige tillegg og bonus, omregnet til en måned."},
-   {t:"median", c:"mal", why:"Det statistiske målet. Her er det et valg i en egen dimensjon i tabellen, ved siden av gjennomsnitt og kvartiler."},
+   {t:"Månedslønn", c:"var", why:"Fenomenet: avtalt lønn, uregelmessige tillegg og bonus. Overtid er ikke med."},
+   {t:"median", c:"mal", why:"Det statistiske målet. Her er det et valg i en egen dimensjon i tabellen, «statistikkmål», ved siden av gjennomsnitt og kvartiler."},
    {t:"kr", c:"me", why:"Kroner."},
    {t:"sykepleiere", c:"kat", why:"En verdi i den kategoriske variabelen yrke (STYRK-08)."},
    {t:"heltidsansatte", c:"kat", alt:["pop"], why:"I tabellen er arbeidstid en kategorisk variabel. Når du velger én verdi, avgrenser den i praksis populasjonen. Begge svar godtas."},
-   {t:"2025", c:"tid", why:"Lønnen måles i oktober, ikke som et snitt for året."},
+   {t:"2025", c:"tid", why:"Lønnen i referansemåneden november, ikke et snitt for året."},
    {t:"56 660", c:"verdi", v:true, why:"Median månedslønn, alle sektorer, begge kjønn."}],
-  impl:[["enh","Arbeidsforhold, ikke personer. En person med to jobber teller to ganger."],["tid","«2025» er ikke hele året, men lønnen i oktober."]],
-  lesson:"Lønnsstatistikken har gjort <b>det statistiske målet til en dimensjon</b> («statistikkmål»). Det er en praktisk løsning for brukeren, men det betyr at mål og kategorier blandes i samme liste." },
+  impl:[["enh","Arbeidsforhold?","Tabellen teller «arbeidsforhold med lønn», mens den gamle variabeldefinisjonen i Vardok oppgir person som enhet. Hva som gjelder, må fagseksjonen svare på."],
+        ["tid",null,"«2025» er ikke hele året, men november. For 2015 var referansemåneden september."]],
+  lesson:"Lønnsstatistikken har gjort <b>det statistiske målet til en dimensjon</b>. Det er praktisk for brukeren, men mål og kategorier blandes i samme liste. Eksempelet viser også at enhetstypen ikke alltid er lik i tabellen og i definisjonen." },
 
 { omr:"Utdanning", tab:"14869", q:"Hvor mange fullfører videregående?",
-  orig:"Gjennomføring i videregående opplæring, etter fullføringsgrad, kjønn og foreldrenes utdanningsnivå",
+  orig:"Gjennomføring i videregående opplæring, etter fullføringsgrad, kjønn og foreldrenes utdanningsnivå (F)",
   tok:[
-   {t:"Andel", c:"mal", why:"Statistikkmålet."},
+   {t:"Andel", c:"mal", why:"Statistisk mål."},
    {t:"elever", c:"enh", why:"Enhetstypen."},
    {t:"fullført med studie- eller yrkeskompetanse på normert tid", c:"kat", alt:["var"], why:"Det man tror er fenomenet, er lagret som en verdi i den kategoriske variabelen fullføringsgrad. Begge svar godtas."},
    {t:"i prosent", c:"me", why:"Måleenhet."},
    {t:"etter kjønn og foreldrenes utdanningsnivå", c:"kat", why:"Kategoriske variabler."},
-   {t:"2019–2025", c:"tid", why:"Ikke et år, men et kull: elever som startet i 2019, fulgt i seks år."},
+   {t:"2019–2025", c:"tid", why:"Ikke et år, men et kull: elever som startet i 2019, fulgt i fem til seks år."},
    {t:"72", c:"verdi", v:true, why:"Alle elever i kullet, hele landet."}],
-  impl:[["pop","Elever som startet på videregående første gang i 2019."],["var","Selve fenomenet, gjennomføring, ligger i tabellnavnet og i en kategori, ikke i statistikkvariabelen."]],
-  lesson:"Utdanningsstatistikken bruker <b>kohorter</b> som tid. Intervallet «2019–2025» er en hel oppfølgingsperiode, og tallet kan ikke leses som et år." },
+  impl:[["pop","Elever som startet i 2019","Elever som startet på videregående i 2019."],
+        ["var",null,"Selve fenomenet, gjennomføring, ligger i tabellnavnet og i en kategori, ikke i statistikkvariabelen («Andel elever»)."]],
+  lesson:"Utdanningsstatistikken bruker <b>kull</b> som tid. Intervallet «2019–2025» er en hel oppfølgingsperiode, og tallet kan ikke leses som et år." },
 
 { omr:"Befolkning", tab:"04232", q:"Hvor mange barn får kvinner i Norge?",
-  orig:"Samlet fruktbarhetstall, kvinner",
+  orig:"Samlet fruktbarhetstall, kvinner (F)",
   tok:[
    {t:"Samlet fruktbarhetstall", c:"mal", alt:["var"], why:"Navnet beskriver beregningen: summen av fruktbarhetsratene for hver alder. Det er et konstruert mål. Variabel godtas også."},
    {t:"kvinner", c:"enh", alt:["pop"], why:"Enhetstypen er kvinner, og de avgrenser samtidig populasjonen. SSB har en egen tabell for menn."},
    {t:"2025", c:"tid", why:"Fødsler i løpet av året."},
    {t:"1,48", c:"verdi", v:true, why:"Hele landet."}],
-  impl:[["var","Levendefødte barn."],["me","Barn per kvinne. Står ikke noe sted i tittelen."],["pop","Kvinner 15–49 år."]],
+  impl:[["var","Levendefødte barn",""],
+        ["me","Barn per kvinne","Står ikke noe sted i tittelen."],
+        ["pop","Kvinner 15–49 år",""],
+        ["kat","Region","«(F)» i tabellnavnet viser at tabellen har tall for fylker. Ellers står ingen «etter»."]],
   lesson:"Ingen kvinne har 1,48 barn. Tallet beskriver et <b>tenkt livsløp</b> der årets fruktbarhet holder seg. Et helt korrekt tall som er lett å forstå feil: det er nivå B i praksis." },
 
 { omr:"Kriminalitet og rettsvesen", tab:"08484", q:"Hvor mye kriminalitet blir anmeldt?",
@@ -289,19 +325,22 @@ const EX = [
    {t:"etter type lovbrudd", c:"kat", why:"Kategorisk variabel."},
    {t:"2025", c:"tid", why:"Anmeldt i løpet av året."},
    {t:"62,3", c:"verdi", v:true, why:"Alle lovbrudd."}],
-  impl:[["pop","Telleren er lovbrudd, nevneren er innbyggere. To ulike enhetstyper i samme tall."],["var","Anmeldte lovbrudd er ikke det samme som begått kriminalitet."]],
+  impl:[["pop","Lovbrudd anmeldt i året","Telleren er lovbrudd, nevneren er innbyggere: to ulike enhetstyper i samme tall."],
+        ["var",null,"Anmeldte lovbrudd er ikke det samme som begått kriminalitet."]],
   lesson:"Kriminalstatistikken teller <b>hendelser</b> og deler på <b>personer</b>. Det er helt korrekt, men leseren må vite at det ikke er andelen kriminelle." },
 
 { omr:"Arbeid og helse", tab:"12443", q:"Hvor høyt er sykefraværet?",
-  orig:"Sykefravær for lønnstakere (prosent), etter region, kjønn og kvartal",
+  orig:"Arbeidsstedsfylke- og kjønnsfordelt sykefravær (egen- og legemeldt) for lønnstakere (F)",
   tok:[
-   {t:"Sykefravær", c:"var", why:"Fenomenet."},
+   {t:"Sykefravær", c:"var", why:"Fenomenet: både egenmeldt og legemeldt fravær."},
    {t:"prosent", c:"me", why:"Måleenhet."},
    {t:"for lønnstakere", c:"pop", alt:["enh"], why:"Avgrenser hvem som er med. Selvstendig næringsdrivende er ikke med."},
-   {t:"etter region og kjønn", c:"kat", why:"Kategoriske variabler."},
+   {t:"etter arbeidsstedsfylke og kjønn", c:"kat", why:"Kategoriske variabler. Regionen er arbeidssted, ikke bosted: samme skille som i kapittel 1."},
    {t:"3. kvartal 2026", c:"tid", why:"Et kvartal."},
    {t:"5,7", c:"verdi", v:true, why:"Hele landet, begge kjønn."}],
-  impl:[["enh","Dagsverk, ikke personer. Tallet er tapte dagsverk i prosent av avtalte dagsverk."],["mal","Andel."]],
+  impl:[["enh","Dagsverk","Tallet er sykefraværsdagsverk i prosent av avtalte dagsverk, justert for stillingsprosent og sykmeldingsgrad."],
+        ["mal","Andel",""],
+        ["tid",null,"Tittelen sier ikke om tallet er sesongjustert. Det må du vite før du sammenlikner kvartaler."]],
   lesson:"Her sier tittelen «lønnstakere», men det som telles er <b>dagsverk</b>. Ti prosent som er borte hele tiden og alle som er borte ti prosent av tiden, gir samme tall." },
 
 { omr:"Jordbruk", tab:"05984", q:"Hvor mange sauer finnes det i Norge?",
@@ -312,18 +351,20 @@ const EX = [
    {t:"sauer i alt", c:"kat", why:"En verdi i den kategoriske variabelen, og en sum av to undergrupper (under og over ett år)."},
    {t:"2025", c:"tid", why:"Året for tellingen."},
    {t:"2 112 732", c:"verdi", v:true, why:"Sauer i alt."}],
-  impl:[["mal","Antall."],["pop","Hvilke dyr og hvilken telledato som gjelder, står i dokumentasjonen."]],
-  lesson:"Enhetstypen trenger verken være mennesker eller foretak. Legg også merke til at tabellen er på nynorsk («Hestar», «antal»): <b>språket er også metadata</b>." },
+  impl:[["mal","Antall",""],
+        ["me","Antall dyr","Enhetsfeltet i tabellen sier «antal», på nynorsk."],
+        ["pop","Dyr som telles","Hvilke dyr og hvilken telledato som gjelder, står i dokumentasjonen."]],
+  lesson:"Enhetstypen trenger verken være mennesker eller foretak. Tabellen er også på nynorsk («Hestar», «antal»): <b>språket er også metadata</b>." },
 
 { omr:"Reiseliv", tab:"14166", q:"Hvor mange overnattet på hotell?",
-  orig:"Hotell og liknande overnattingsbedrifter. Overnattingar, etter formål med opphaldet",
+  orig:"Hotell og liknande overnattingsbedrifter. Overnattingar, etter formål med opphaldet (F)",
   tok:[
    {t:"Overnattingar", c:"enh", alt:["var"], why:"Enhetstypen er en hendelse: én person, én natt. Ikke gjester og ikke hotell."},
-   {t:"på hotell og liknande overnattingsbedrifter", c:"pop", why:"Avgrenser hvilke overnattinger som er med. Andre overnattingsformer, som camping, er ikke med i denne tabellen."},
-   {t:"etter formål med opphaldet", c:"kat", why:"Kategorisk variabel: ferie, kurs, yrke."},
+   {t:"på hotell og liknande overnattingsbedrifter", c:"pop", why:"Avgrenser hvilke overnattinger som er med: bare dem på hotell og liknande bedrifter."},
+   {t:"etter formål med opphaldet", c:"kat", why:"Kategorisk variabel."},
    {t:"oktober 2026", c:"tid", why:"En måned."},
    {t:"2 272 048", c:"verdi", v:true, why:"Alle formål, hele landet."}],
-  impl:[["mal","Antall."],["me","Antall overnattinger."]],
+  impl:[["mal","Antall",""],["me","Antall overnattinger",""]],
   lesson:"Reiselivsstatistikken teller <b>strømmer</b> gjennom en periode. Én gjest som bor fem netter, teller fem ganger." },
 
 { omr:"Natur og miljø", tab:"09307", q:"Hvor mye farlig avfall blir håndtert?",
@@ -331,27 +372,31 @@ const EX = [
   tok:[
    {t:"Farlig avfall", c:"var", why:"Fenomenet."},
    {t:"til godkjent håndtering", c:"pop", why:"Avgrenser hva som er med. Avfall som ikke leveres, telles ikke."},
-   {t:"etter kilde", c:"kat", why:"Kategorisk variabel: husholdninger, næringer."},
+   {t:"etter kilde", c:"kat", why:"Kategorisk variabel: næringer og private husholdninger."},
    {t:"1 000 tonn", c:"me", why:"Måleenheten står i tittelen."},
    {t:"2025", c:"tid", why:"Levert i løpet av året."},
    {t:"1 869", c:"verdi", v:true, why:"Alle kilder."}],
-  impl:[["mal","Sum (mengde)."],["me","I API-et er enheten oppgitt som «tonn», mens tittelen sier «1 000 tonn». En maskin som bare leser enhetsfeltet, kan bli tusen ganger feil."]],
+  impl:[["mal","Sum (mengde)",""],
+        ["enh","Mengder, ikke enheter","Det som telles, er vekt. Hvilken enhet som leverer, står ikke."],
+        ["me",null,"I API-et er enheten oppgitt som «tonn», mens tittelen sier «1 000 tonn». En maskin som bare leser enhetsfeltet, kan bli tusen ganger feil."]],
   lesson:"Her ligger måleenheten i tittelen, som er skrevet for mennesker. Det er et konkret eksempel på hvorfor <b>maskinlesbar metadata</b> må stemme med det mennesker leser (uttrekk 4.12.2026)." },
 
 { omr:"Nasjonalregnskap", tab:"09189", q:"Hvor stor er norsk økonomi?",
   orig:"Makroøkonomiske hovedstørrelser",
   tok:[
-   {t:"Bruttonasjonalprodukt, markedsverdi", c:"var", why:"Fenomenet: samlet verdiskaping."},
-   {t:"løpende priser", c:"me", alt:["mal"], why:"Prisgrunnlaget. Samme BNP finnes i faste 2023-priser, som volumendring og som prisendring, fire statistikkvariabler for ett fenomen."},
+   {t:"Bruttonasjonalprodukt, markedsverdi", c:"var", alt:["kat"], why:"Fenomenet: samlet verdiskaping. I tabellen er det en verdi i den kategoriske variabelen «makrostørrelse», så begge svar godtas."},
+   {t:"løpende priser", c:"me", alt:["mal"], why:"Prisgrunnlaget. I tabellen er dette statistikkvariabelen. Samme BNP finnes i faste 2023-priser, som volumendring og som prisendring."},
    {t:"mill. kr", c:"me", why:"Måleenhet."},
    {t:"2025", c:"tid", why:"Året."},
    {t:"5 584 944", c:"verdi", v:true, why:"Millioner kroner."}],
-  impl:[["enh","Økonomien som helhet, bygd opp av institusjonelle enheter."],["mal","Sum."],["pop","Norsk økonomi, avgrenset etter internasjonale regler (SNA/ENS)."]],
-  lesson:"Nasjonalregnskapet viser at <b>samme variabel kan ha mange mål og måleenheter</b>: løpende priser, faste priser, volumendring og prisendring. Valget endrer hva tallet sier." }
+  impl:[["enh","Økonomien som helhet","Bygd opp av institusjonelle enheter."],
+        ["mal","Sum",""],
+        ["pop","Norsk økonomi","Avgrenset etter internasjonale regler (SNA/ENS)."]],
+  lesson:"Nasjonalregnskapet viser at <b>samme fenomen kan ha mange mål og måleenheter</b>: løpende priser, faste priser, volumendring og prisendring. Og at det vi kaller fenomenet, i tabellen er en kategori." }
 ];
 
 // ----- tilstand -----
-let idx = 0, sel = 0, place = {}, checked = false;
+let idx = 0, sel = 0, place = {}, checked = false, whole = false, sys = false;
 const results = EX.map(()=>null); // {ok,total}
 
 const $ = id => document.getElementById(id);
@@ -370,7 +415,7 @@ function nav(){
 }
 
 function load(i){
-  idx = i; place = {}; checked = false; sel = 0;
+  idx = i; place = {}; checked = false; sel = 0; whole = false;
   const e = EX[i];
   $("omr").textContent = `Eksempel ${i+1} av ${EX.length} · ${e.omr}`;
   $("qtitle").textContent = e.q;
@@ -378,6 +423,7 @@ function load(i){
   $("orig").textContent = "Tabellnavn: " + e.orig;
   $("res").classList.remove("show");
   $("next").classList.add("hidden");
+  $("whole").classList.add("hidden");
   render(); nav(); score();
 }
 
@@ -389,10 +435,15 @@ function render(){
     else { if(place[j]) cls += " placed"; if(j===sel) cls += " sel"; }
     const lab = place[j] ? C[place[j]].n : "";
     return `<button class="${cls}" data-j="${j}" aria-pressed="${j===sel}">${t.t}<span class="lab">${lab}</span></button>`;
-  }).join("");
-  $("sentence").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ if(checked) return; sel=+b.dataset.j; render(); });
-  $("concepts").innerHTML = ORDER.map(k=>`<button class="cbtn ${C[k].g}" data-k="${k}" ${checked||sel===null?"disabled":""}><b>${C[k].n}</b><span>${C[k].d}</span></button>`).join("");
+  }).join("") + (checked && whole ? e.impl.filter(x=>x[1]).map(([k,kort])=>
+      `<span class="chip impl">${kort}<span class="lab">${C[k].n} · står ikke i tittelen</span></span>`).join("") : "");
+  $("sentence").querySelectorAll("button.chip").forEach(b=>b.onclick=()=>{ if(checked) return; sel=+b.dataset.j; render(); });
+  $("concepts").innerHTML = ORDER.map(k=>`<button class="cbtn ${C[k].g}" data-k="${k}" ${checked||sel===null?"disabled":""}><b>${C[k].n}</b><span>${C[k].d}</span>${sys?`<em class="sys${SYS[k].u?" u":""}">→ ${SYS[k].s}</em>`:""}</button>`).join("");
   $("concepts").querySelectorAll(".cbtn").forEach(b=>b.onclick=()=>assign(b.dataset.k));
+  $("sysnote").classList.toggle("hidden", !sys);
+  $("concepts").classList.toggle("done", checked);
+  $("sysbtn").textContent = sys ? "Skjul systemene" : "Hvor ligger dette i SSB?";
+  $("whole").textContent = whole ? "Skjul det tittelen ikke sier" : "Vis det tittelen ikke sier";
   const all = e.tok.every((_,j)=>place[j]);
   $("check").disabled = checked || !all;
   $("hint").textContent = checked ? "" : (sel===null ? "Alle bitene er plassert. Trykk Sjekk, eller klikk en bit for å endre." : `Hvilket begrep hører «${e.tok[sel].t}» til?`);
@@ -424,10 +475,11 @@ function check(){
   results[idx] = {ok:n,total:e.tok.length};
   $("verdict").textContent = n===e.tok.length ? `Alle ${n} riktige.` : `${n} av ${e.tok.length} riktige.`;
   $("fb").innerHTML = items.join("");
-  $("impl").innerHTML = `<ul>${e.impl.map(([k,txt])=>`<li><b>${C[k].n}:</b> ${txt}</li>`).join("")}</ul>`;
+  $("impl").innerHTML = `<ul>${e.impl.map(([k,kort,txt])=>`<li><b>${C[k].n}:</b> ${kort?kort+(txt?". ":""):""}${txt}</li>`).join("")}</ul>`;
   $("lesson").innerHTML = `<p style="margin:0">${e.lesson}</p>`;
   $("res").classList.add("show");
   $("next").classList.remove("hidden");
+  $("whole").classList.remove("hidden");
   $("next").textContent = results.every(r=>r) ? "Se oppsummering →" : "Neste eksempel →";
   render(); nav(); score();
 }
@@ -455,6 +507,8 @@ $("start").onclick = ()=>{ $("intro").classList.add("hidden"); $("game").classLi
 $("check").onclick = check;
 $("reset").onclick = ()=>{ results[idx]=null; load(idx); };
 $("next").onclick = next;
+$("whole").onclick = ()=>{ whole = !whole; render(); };
+$("sysbtn").onclick = ()=>{ sys = !sys; render(); };
 $("again").onclick = ()=>{ results.fill(null); $("end").classList.add("hidden"); $("game").classList.remove("hidden"); load(0); };
 $("toIntro").onclick = ()=>{ $("end").classList.add("hidden"); $("intro").classList.remove("hidden"); };
 buildDefs();
