@@ -86,5 +86,28 @@ window.INNSPILL_SPORSMAL = {
    "Er de tre vanlige feilene (definisjon, populasjon, versjon) de viktigste?",
    "Fungerer DIKI-trappen pedagogisk, eller gir den et for enkelt bilde?"
   ]
+ },
+ "kA": {
+  "tittel": "Tillegg A · Fra korrekt til forstått",
+  "fil": "tillegg-a.md",
+  "ks": [
+   "Er det nyttig å legge Weavers tre nivåer over U-en, eller blir det to modeller av det samme?",
+   "Er skillet mellom korrekt (nivå A) og forstått (nivå B) nyttig for formidlingsarbeidet i SSB?",
+   "Stemmer koblingen mellom de fire verbene (finne, forstå, bruke, stole på) og nivåene i T1?",
+   "Er de åtte begrepene i T2 riktig avgrenset, og bør vi skrive «statistikkmål» eller «statistisk mål»?",
+   "Hvordan forholder de åtte begrepene seg til variabel, presisert variabel og variabelforekomst?"
+  ]
+ },
+ "kB": {
+  "tittel": "Tillegg B · Når beskrivelsen møter maskinen",
+  "fil": "tillegg-b.md",
+  "ks": [
+   "Finnes landbakgrunn i Vardef, og stemmer eksempelverdiene i T3 (klassifikasjon, relaterte definisjoner)?",
+   "Er de norske feltnavnene i T3 de samme som i Vardefs eget grensesnitt?",
+   "Er det riktig at en definisjonsendring som den i 2003 uttrykkes som en ny gyldighetsperiode i Vardef?",
+   "Er skillet mellom felt skrevet for mennesker og felt maskiner kan lese, riktig plassert i T3?",
+   "Er koblingen mellom verbene og feltene i T3 (finne, forstå, bruke, stole på) rimelig?",
+   "Er T4 en rimelig anvendelse av scenario A og B i kapittel 6?"
+  ]
  }
 };

@@ -27,6 +27,8 @@ Materialet er et utkast, og vi trenger hjelp til å kvalitetssikre det. Nederst 
 <tr><td><a href="kapittel-5.html#innspill">Kapittel 5 · Når SSB formidler</a></td><td class="teller" data-kap="k5">–</td></tr>
 <tr><td><a href="kapittel-6.html#innspill">Kapittel 6 · I en KI-støttet verden</a></td><td class="teller" data-kap="k6">–</td></tr>
 <tr><td><a href="kapittel-7.html#innspill">Kapittel 7 · For å forstå virkeligheten</a></td><td class="teller" data-kap="k7">–</td></tr>
+<tr><td><a href="tillegg-a.html#innspill">Tillegg A · Fra korrekt til forstått</a></td><td class="teller" data-kap="kA">–</td></tr>
+<tr><td><a href="tillegg-b.html#innspill">Tillegg B · Når beskrivelsen møter maskinen</a></td><td class="teller" data-kap="kB">–</td></tr>
 </tbody>
 </table>
 

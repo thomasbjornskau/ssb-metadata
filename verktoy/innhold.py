@@ -391,4 +391,85 @@ Forståelse gir nye spørsmål. Hvorfor pendler flere inn? Hvem er de? Nye spør
          "Fungerer DIKI-trappen pedagogisk, eller gir den et for enkelt bilde?"]),
 ]
 
+# Tilleggene utdyper kapitlene uten å gjenta dem. De har egne skjemaer (nøklene kA og kB),
+# så rekkefølgen på KS-punktene i kapitlene over er uendret.
+TILLEGG = [
+# ------------------------------------------------------------------ A
+dict(nr="A", fil="tillegg-a.md", tittel="Fra korrekt til forstått", lag="Linse på hele U-en",
+     sporsmal="Hvor godt kommer tallet fram?",
+     figurer=["T1", "T2"],
+     tekst=r"""
+**Ingress.** Kapitlene følger tallet langs en U, fra virkeligheten og tilbake. Dette tillegget legger en annen linse over den samme reisen. Spørsmålet er ikke hvor tallet er, men hvor godt det kommer fram. Et tall kan være helt korrekt og likevel ikke bli forstått.
+
+**Tallet.** I inngangen sto det bare «\[tall\] sysselsatte». Med metadata blir det korrekt: sysselsatte med arbeidssted i kommunen, i en bestemt periode. Men korrekt er ikke det samme som forstått. En leser kan vite nøyaktig hva tallet er, og likevel tro at det sier hvor mange som bor i kommunen og har jobb.
+
+### Tre nivåer
+
+Modellen bygger på en idé fra kommunikasjonsteorien. Warren Weaver skilte i 1949 mellom tre nivåer der kommunikasjon kan svikte: det tekniske (kommer tegnene riktig fram?), det semantiske (kommer meningen fram?) og effekten (endrer det noe?). Overført til statistikk blir det tre spørsmål. Er tallet korrekt beskrevet? Blir det forstått? Blir det brukt?
+
+{{FIG:T1}}
+
+Kolonnene er de samme som i U-en, bare rettet ut. Produsenten er venstre side og bunnen (kapittel 1–4), kanalen er systemene og formidlingen (kapittel 4–5), og brukeren er høyre side (kapittel 7). Radene legger til det U-en ikke viser: hvor godt hvert ledd lykkes.
+
+### Det korrekte er ennå ikke det sanne
+
+Skillet mellom nivå A og B har en filosofisk forløper. Martin Heidegger skrev at det korrekte ennå ikke er det sanne. Et utsagn kan stemme med fakta uten å vise fram det det handler om. For statistikk betyr det at metadata sikrer nivå A, men at forståelse krever et eget arbeid. Det arbeidet er det de fem løftene i [kapittel 5](kapittel-5.md) handler om, særlig løftet om at det viktigste for tolkningen skal stå ved tallet.
+
+### Fire verb, tre nivåer
+
+Inngangen definerer metadata som det vi trenger for å *finne*, *forstå*, *bruke* og *stole på* data. I modellen hører *finne* til kanalen, *forstå* til nivå A og B, og *bruke* til nivå C. *Stole på* er ikke et eget nivå. Tillit bygges eller brytes på alle tre: et tall som er feil beskrevet, et tall som blir misforstått og et tall som ikke kan brukes, svekker tilliten hver på sin måte.
+
+Modellen passer også med DIKI-trappen i [kapittel 7](kapittel-7.md). Nivå A er overgangen fra data til informasjon, der metadata virker. Nivå B er kunnskap. Nivå C er innsikt som peker mot handling, og der begynner sløyfa: nye behov blir nye beskrivelser.
+
+### Nivå A forstørret
+
+Hva betyr nivå A i praksis? En tabelltittel i Statistikkbanken er et lite metadatasystem i seg selv. Deles den opp, peker hver bit på et begrep med egen definisjon. Figuren bruker andelen sysselsatte og ikke antallet fra kapitlene, fordi tittelen da inneholder alle åtte begrepene.
+
+{{FIG:T2}}
+
+Begrepene er de samme som i kapittel 1 og 2, sett fra tabellen og ikke fra produksjonen. Enhetstype og populasjon er grepene fra [kapittel 1](kapittel-1.md). Den kvantitative og den kategoriske variabelen er variabler i betydningen fra [kapittel 2](kapittel-2.md), og den kategoriske bygger på en klassifikasjon eller kodeliste. Statistikkmål, måleenhet og tid er det som gjør en variabel til et publisert tall. <span class="ks">KS: forholdet mellom de åtte begrepene og variabel, presisert variabel og variabelforekomst</span>
+
+!!! tip "Øvelse: Hva er hva i tabellen?"
+    Prøv selv på 14 ekte tabeller fra like mange statistikkområder. Du plasserer bitene av tittelen på begrepene, og ser hvordan hvert område har løst det i praksis. [Åpne øvelsen](ovelse/hva-er-hva.html)
+""",
+     sammenheng="""Tillegget er ikke et nytt kapittel, men en linse på hele U-en. Modellen bygger på Weaver (1949) og på Heideggers skille mellom det korrekte og det sanne (Spørsmålet om teknikken, 1954). På brukersiden svarer nivå A og B til leseforskningens skille mellom tekstbase og situasjonsmodell (Kintsch og van Dijk), og DIKI-trappen i kapittel 7 er den samme trappen sett fra brukeren. De åtte begrepene i T2 kommer fra SSBs presentasjon «Statistiske begrep» (2022). Tillegg B bruker modellen på én variabeldefinisjon og på scenarioene i kapittel 6.""",
+     ks=["Er det nyttig å legge Weavers tre nivåer over U-en, eller blir det to modeller av det samme?",
+         "Er skillet mellom korrekt (nivå A) og forstått (nivå B) nyttig for formidlingsarbeidet i SSB?",
+         "Stemmer koblingen mellom de fire verbene (finne, forstå, bruke, stole på) og nivåene i T1?",
+         "Er de åtte begrepene i T2 riktig avgrenset, og bør vi skrive «statistikkmål» eller «statistisk mål»?",
+         "Hvordan forholder de åtte begrepene seg til variabel, presisert variabel og variabelforekomst?"]),
+# ------------------------------------------------------------------ B
+dict(nr="B", fil="tillegg-b.md", tittel="Når beskrivelsen møter maskinen", lag="Systemer og KI",
+     sporsmal="Hva må beskrivelsen tåle når en maskin leser den?",
+     figurer=["T3", "T4"],
+     tekst=r"""
+**Ingress.** Kapittel 4 viser hvor beskrivelsene ligger, og kapittel 6 hva som skjer når maskiner leser tallene. Dette tillegget ser nærmere på én variabeldefinisjon, og bruker modellen fra [tillegg A](tillegg-a.md) på scenarioene i kapittel 6.
+
+**Tallet.** Landbakgrunn er en kategorisk variabel i innvandringsstatistikken. Definisjonen ble endret fra 2003, da også besteforeldrenes fødeland ble trukket inn. <span class="ks">KS: endringen og årstallet</span> Et tall for landbakgrunn i 2002 og et i 2004 er derfor ikke helt det samme. Hvordan vet en leser det? Og hvordan vet en maskin det?
+
+### En variabeldefinisjon i Vardef
+
+{{FIG:T3}}
+
+Feltene i Vardef har to slags lesere. Definisjon og merknad er fritekst, skrevet for mennesker. Kortnavn, enhetstyper, klassifikasjonsreferanse og gyldighet er strukturert, og kan leses av en maskin uten tolkning. I Vardok sto endringen fra 2003 i en kommentar og som en lenke til forrige versjon. I Vardef kan den uttrykkes som en ny gyldighetsperiode med egen definisjon. Det er løfte 4 i [kapittel 5](kapittel-5.md), at brudd i tidsserier skal være synlige, gjort maskinlesbart.
+
+Feltene som ikke er fylt ut, sier også noe. Noen er tomme fordi de ikke gjelder: en kategorisk variabel har ingen måletype. Andre er tomme fordi ingen har fylt dem ut. Et menneske hopper over begge. En agent kan ikke skille dem fra hverandre, med mindre beskrivelsen gjør det.
+
+### Når agenten står mellom
+
+[Kapittel 6](kapittel-6.md) beskriver fire scenarioer. Legger vi modellen fra tillegg A over scenario A (agenten som mellomledd) og B (statistikken som anker), flytter kvaliteten seg. Metadata blir grensesnittet agenten leser, og formidling blir rammene agenten må ta med seg.
+
+{{FIG:T4}}
+
+Figuren viser også noe nytt: nivå C fylles. Når en agent varsler, prioriterer eller foreslår beslutninger på grunnlag av tallene, kan handling skje uten at noen har forstått tallet. Det gjør oppgave 4 i kapittel 6, hvem som eier feilen, mer presserende. Hva SSB skal eie og stå ansvarlig for i en slik verden, er et strategisk spørsmål som ikke besvares her.
+""",
+     sammenheng="""Tillegg B binder kapittel 4, 5 og 6 sammen gjennom ett eksempel. Feltnavnene i T3 er oversatt fra Vardef-API-et (short_name, definition, comment, valid_from og valid_until, unit_types, classification_reference, measurement_type, subject_fields, owner, variable_status, contains_special_categories_of_personal_data, related_variable_definition_uris og external_reference_uri). Eksempelverdiene er hentet fra Vardok og et utkast fra 2022, og må kontrolleres. M6c i kapittel 6 viser hvordan beskrivelsen faller av på veien. T4 viser hva det gjør med de tre nivåene. Begge er scenarioer, ikke målinger.""",
+     ks=["Finnes landbakgrunn i Vardef, og stemmer eksempelverdiene i T3 (klassifikasjon, relaterte definisjoner)?",
+         "Er de norske feltnavnene i T3 de samme som i Vardefs eget grensesnitt?",
+         "Er det riktig at en definisjonsendring som den i 2003 uttrykkes som en ny gyldighetsperiode i Vardef?",
+         "Er skillet mellom felt skrevet for mennesker og felt maskiner kan lese, riktig plassert i T3?",
+         "Er koblingen mellom verbene og feltene i T3 (finne, forstå, bruke, stole på) rimelig?",
+         "Er T4 en rimelig anvendelse av scenario A og B i kapittel 6?"]),
+]
+
 FIGURNAVN = {}  # fylles fra SVG-ene

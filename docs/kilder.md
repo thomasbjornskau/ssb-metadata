@@ -16,6 +16,15 @@
 - [AIML4OS WP12: Large language models](https://aiml4os.github.io/resources/deliverables/deliverable_12.1.pdf).
 - [BIS IFC: HLG-MOS-prosjektet om generativ KI i offisiell statistikk](https://www.bis.org/2026-07/ifcb66_17_rh.pdf).
 
+### Til tilleggene
+
+- Shannon, C.E. og Weaver, W.: *The Mathematical Theory of Communication*. University of Illinois Press, 1949. Weavers tre nivåer er grunnlaget for T1.
+- Heidegger, M.: «Die Frage nach der Technik», 1954. Skillet mellom det korrekte og det sanne.
+- van Dijk, T.A. og Kintsch, W.: *Strategies of Discourse Comprehension*. Academic Press, 1983. Tekstbase og situasjonsmodell.
+- Statistiske begrep og Variabeldefinisjoner. Interne presentasjoner, SSB, 2022. De åtte begrepene i T2.
+- [dapla-toolbelt-metadata: variable_definitions](https://statisticsnorway.github.io/dapla-toolbelt-metadata/dapla_metadata.variable_definitions.html). Feltene i Vardef (T3).
+- [Statistikkbanken](https://www.ssb.no/statbank). Tabellene i øvelsen, hentet 4.12.2026.
+
 ## Merking
 
 Det som er tolkning, eksempel eller ikke bekreftet, er merket på to måter:

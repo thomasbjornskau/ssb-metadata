@@ -8,7 +8,17 @@ import html
 import re
 from pathlib import Path
 
-from innhold import KAPITLER
+from innhold import KAPITLER, TILLEGG
+
+ALLE = KAPITLER + TILLEGG
+
+
+def navn(k):
+    if k["nr"] == "0":
+        return "Inngang"
+    if k["nr"].isalpha():
+        return f"Tillegg {k['nr']}"
+    return f"Kapittel {k['nr']}"
 
 ROT = Path(__file__).resolve().parent.parent
 DOCS = ROT / "docs"
@@ -38,8 +48,7 @@ def e(s):
 
 def skjema(k):
     kid = f"k{k['nr']}"
-    navn = "Inngang" if k["nr"] == "0" else f"Kapittel {k['nr']}"
-    tittel = f"{navn} · {k['tittel']}"
+    tittel = f"{navn(k)} · {k['tittel']}"
     linjer = [f'<section class="innspill" data-kap="{kid}" data-tittel="{e(tittel)}" markdown="0">',
               '<p class="innspill-ingress">Materialet er et utkast. Hjelp oss å kvalitetssikre det: '
               'vurder punktene under, og skriv det du mener er feil, uklart eller mangler. '
@@ -76,9 +85,8 @@ def skjema(k):
 
 
 def side(k):
-    navn = "Inngang" if k["nr"] == "0" else f"Kapittel {k['nr']}"
     ut = [f"# {k['tittel']}", "",
-          f'<p class="kapittel-meta">{navn} · {k["lag"]} · <em>{e(k["sporsmal"])}</em></p>', ""]
+          f'<p class="kapittel-meta">{navn(k)} · {k["lag"]} · <em>{e(k["sporsmal"])}</em></p>', ""]
     tekst = k["tekst"].strip()
     tekst = re.sub(r"\{\{FIG:([A-Za-z0-9]+)\}\}", lambda m: figur(m.group(1)), tekst)
     ut.append(tekst)
@@ -95,6 +103,10 @@ def forside():
         f"| [{'Inngang' if k['nr']=='0' else k['nr']}. {k['tittel']}]({k['fil']}) | {k['lag']} | {k['sporsmal']} | "
         + ", ".join(f"[{f}](figurer.md#{f.lower()})" for f in k["figurer"]) + " |"
         for k in KAPITLER)
+    tillegg = "\n".join(
+        f"| [{k['nr']}. {k['tittel']}]({k['fil']}) | {k['sporsmal']} | "
+        + ", ".join(f"[{f}](figurer.md#{f.lower()})" for f in k["figurer"]) + " |"
+        for k in TILLEGG)
     tekst = f"""# Metadata i SSB
 
 <p class="ingress">En innføring i hvordan statistikk beskrives, hvorfor beskrivelsen betyr noe, og hvordan SSB tar vare på den – fra virkeligheten via fag, organisasjon og systemer, og tilbake til virkeligheten.</p>
@@ -109,6 +121,15 @@ def forside():
 | Kapittel | Lag | Spørsmål | Figurer |
 | --- | --- | --- | --- |
 {rader}
+
+## Tillegg og øvelse
+
+Tilleggene utdyper kapitlene uten å gjenta dem. Les dem etter kapitlene.
+
+| Tillegg | Spørsmål | Figurer |
+| --- | --- | --- |
+{tillegg}
+| [Øvelse: Hva er hva i tabellen?](ovelse/hva-er-hva.html) | Kan du se hvilke begreper en tabelltittel består av? | 14 tabeller fra Statistikkbanken |
 
 ## Hvor bør du begynne?
 
@@ -128,9 +149,8 @@ def figuroversikt():
           "Last ned alle: [SVG (zip)](nedlasting/Metadata-i-SSB_figurer_svg.zip) · "
           "[PowerPoint med alle figurene](nedlasting/Metadata-i-SSB_figurer.pptx) · "
           "[Scenarioøvelsen med kort som kan flyttes](nedlasting/M6b_arbeidsflate-med-kort.pptx)", ""]
-    for k in KAPITLER:
-        navn = "Inngang" if k["nr"] == "0" else f"Kapittel {k['nr']}"
-        ut += [f"## {navn} · {k['tittel']}", ""]
+    for k in ALLE:
+        ut += [f"## {navn(k)} · {k['tittel']}", ""]
         for f in k["figurer"]:
             t, u = svgtekst(f)
             ut += [f'<div class="figurkort" id="{f.lower()}" markdown>', "",
@@ -141,8 +161,8 @@ def figuroversikt():
 
 
 def innspillside():
-    rader = "\n".join(f'<tr><td><a href="{k["fil"].replace(".md", ".html")}#innspill">{"Inngang" if k["nr"]=="0" else "Kapittel " + k["nr"]} · {e(k["tittel"])}</a></td>'
-                      f'<td class="teller" data-kap="k{k["nr"]}">–</td></tr>' for k in KAPITLER)
+    rader = "\n".join(f'<tr><td><a href="{k["fil"].replace(".md", ".html")}#innspill">{navn(k)} · {e(k["tittel"])}</a></td>'
+                      f'<td class="teller" data-kap="k{k["nr"]}">–</td></tr>' for k in ALLE)
     tekst = f"""# Gi innspill
 
 Materialet er et utkast, og vi trenger hjelp til å kvalitetssikre det. Nederst i hvert kapittel finner du et skjema med punktene vi er usikre på, og plass til egne innspill.
@@ -199,6 +219,15 @@ def kilder():
 - [AIML4OS WP12: Large language models](https://aiml4os.github.io/resources/deliverables/deliverable_12.1.pdf).
 - [BIS IFC: HLG-MOS-prosjektet om generativ KI i offisiell statistikk](https://www.bis.org/2026-07/ifcb66_17_rh.pdf).
 
+### Til tilleggene
+
+- Shannon, C.E. og Weaver, W.: *The Mathematical Theory of Communication*. University of Illinois Press, 1949. Weavers tre nivåer er grunnlaget for T1.
+- Heidegger, M.: «Die Frage nach der Technik», 1954. Skillet mellom det korrekte og det sanne.
+- van Dijk, T.A. og Kintsch, W.: *Strategies of Discourse Comprehension*. Academic Press, 1983. Tekstbase og situasjonsmodell.
+- Statistiske begrep og Variabeldefinisjoner. Interne presentasjoner, SSB, 2022. De åtte begrepene i T2.
+- [dapla-toolbelt-metadata: variable_definitions](https://statisticsnorway.github.io/dapla-toolbelt-metadata/dapla_metadata.variable_definitions.html). Feltene i Vardef (T3).
+- [Statistikkbanken](https://www.ssb.no/statbank). Tabellene i øvelsen, hentet 4.12.2026.
+
 ## Merking
 
 Det som er tolkning, eksempel eller ikke bekreftet, er merket på to måter:
@@ -213,8 +242,8 @@ Punktene vi trenger svar på, står i skjemaet nederst i hvert kapittel. Se [Gi 
 
 def sporsmal_js():
     import json
-    data = {f"k{k['nr']}": {"tittel": ("Inngang" if k["nr"] == "0" else "Kapittel " + k["nr"]) + " · " + k["tittel"],
-                            "fil": k["fil"], "ks": k["ks"]} for k in KAPITLER}
+    data = {f"k{k['nr']}": {"tittel": navn(k) + " · " + k["tittel"],
+                            "fil": k["fil"], "ks": k["ks"]} for k in ALLE}
     (DOCS / "js" / "innspill-sporsmal.js").write_text(
         "// Generert av verktoy/bygg.py. Ikke rediger for hånd.\nwindow.INNSPILL_SPORSMAL = "
         + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
@@ -222,10 +251,10 @@ def sporsmal_js():
 
 if __name__ == "__main__":
     sporsmal_js()
-    for k in KAPITLER:
+    for k in ALLE:
         side(k)
     forside()
     figuroversikt()
     innspillside()
     kilder()
-    print("Bygget", len(KAPITLER), "kapitler")
+    print("Bygget", len(KAPITLER), "kapitler og", len(TILLEGG), "tillegg")

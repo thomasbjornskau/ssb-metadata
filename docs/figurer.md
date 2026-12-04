@@ -289,3 +289,47 @@ Når noen forstår et tall, oppstår nye behov – og reisen begynner på nytt
 [Les i kapittelet](kapittel-7.md#figur-m7c) · <a href="figurer/M7c.svg" download>Last ned SVG</a>
 
 </div>
+
+## Tillegg A · Fra korrekt til forstått
+
+<div class="figurkort" id="t1" markdown>
+
+[![Fra korrekt til forstått](figurer/T1.svg){ loading=lazy }](figurer/T1.svg)
+
+**T1 Fra korrekt til forstått**  
+Tre nivåer der kommunikasjonen av et tall kan lykkes eller svikte  
+[Les i kapittelet](tillegg-a.md#figur-t1) · <a href="figurer/T1.svg" download>Last ned SVG</a>
+
+</div>
+
+<div class="figurkort" id="t2" markdown>
+
+[![Hva et tall består av](figurer/T2.svg){ loading=lazy }](figurer/T2.svg)
+
+**T2 Hva et tall består av**  
+Nivå A forstørret: tabelltittelen skrevet helt ut og delt i begrepene metadata beskriver  
+[Les i kapittelet](tillegg-a.md#figur-t2) · <a href="figurer/T2.svg" download>Last ned SVG</a>
+
+</div>
+
+## Tillegg B · Når beskrivelsen møter maskinen
+
+<div class="figurkort" id="t3" markdown>
+
+[![Landbakgrunn i Vardef](figurer/T3.svg){ loading=lazy }](figurer/T3.svg)
+
+**T3 Landbakgrunn i Vardef**  
+Feltene i en variabeldefinisjon, og hvem de er skrevet for  
+[Les i kapittelet](tillegg-b.md#figur-t3) · <a href="figurer/T3.svg" download>Last ned SVG</a>
+
+</div>
+
+<div class="figurkort" id="t4" markdown>
+
+[![Når agenten står mellom](figurer/T4.svg){ loading=lazy }](figurer/T4.svg)
+
+**T4 Når agenten står mellom**  
+Modellen fra tillegg A brukt på scenario A og B i kapittel 6  
+[Les i kapittelet](tillegg-b.md#figur-t4) · <a href="figurer/T4.svg" download>Last ned SVG</a>
+
+</div>

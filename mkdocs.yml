@@ -64,6 +64,10 @@ nav:
       - "5 Når SSB formidler": kapittel-5.md
       - "6 I en KI-støttet verden": kapittel-6.md
       - "7 For å forstå virkeligheten": kapittel-7.md
+  - Tillegg:
+      - "A Fra korrekt til forstått": tillegg-a.md
+      - "B Når beskrivelsen møter maskinen": tillegg-b.md
+      - "Øvelse: Hva er hva i tabellen?": ovelse/hva-er-hva.html
   - Figurer: figurer.md
   - Gi innspill: innspill.md
   - Kilder: kilder.md
